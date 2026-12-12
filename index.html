@@ -56,6 +56,63 @@ label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,se
 </div>
 <aside class="panel"><h2>✦ Image details</h2><div class="stat"><small>ORIGINAL DIMENSIONS</small><strong id="originalSize">—</strong></div><div class="stat"><small>CROP OUTPUT SIZE</small><strong id="outputSize">—</strong></div><div class="stat"><small>PRINT SIZE</small><strong id="printSize">—</strong></div><p class="tip">How mm/cm/in work: ImageKit converts your print size into pixels using the selected DPI. For print, 300 DPI is a common choice. The saved image contains pixel dimensions; physical print size also depends on the app or printer honoring its DPI metadata.</p><p class="tip">Manual crop: drag the turquoise frame to move it. Drag any corner to resize it. Preset ratios lock the crop proportions.</p></aside>
 </section>
+ 
+<section class="panel" id="batchStudio" style="margin-top:20px">
+ <h2>📦 ImageKit Batch Studio</h2>
+ <p class="muted">Edit multiple images together. Your photos stay on your device.</p>
+
+ <div class="drop" id="batchDrop">
+  <div style="font-size:32px">🖼️</div>
+  <strong>Select multiple images</strong>
+  <p>Choose up to 20 images at a time</p>
+  <label class="btn" for="batchFiles" style="display:inline-block;cursor:pointer">Browse images</label>
+  <input type="file" id="batchFiles" accept="image/*" multiple>
+  <div class="muted" id="batchCount">No images selected</div>
+ </div>
+
+ <div class="controls">
+  <div>
+   <label>CROP RATIO</label>
+   <select id="batchRatio">
+    <option value="free">Original</option>
+    <option value="1">Square 1:1</option>
+    <option value="1.333333">Landscape 4:3</option>
+    <option value=".75">Portrait 3:4</option>
+    <option value="1.777778">Wide 16:9</option>
+    <option value=".5625">Story 9:16</option>
+   </select>
+  </div>
+  <div>
+   <label>OUTPUT FORMAT</label>
+   <select id="batchFormat">
+    <option value="image/webp">WEBP</option>
+    <option value="image/jpeg">JPG</option>
+    <option value="image/png">PNG</option>
+   </select>
+  </div>
+  <div>
+   <label>MAX WIDTH (px, 0 = original)</label>
+   <input id="batchWidth" type="number" min="0" value="1200">
+  </div>
+  <div>
+   <label>MAX HEIGHT (px, 0 = original)</label>
+   <input id="batchHeight" type="number" min="0" value="1200">
+  </div>
+  <div>
+   <label>QUALITY: <span id="batchQVal">85%</span></label>
+   <input id="batchQuality" type="range" min="10" max="100" value="85">
+  </div>
+ </div>
+
+ <div class="row">
+  <button class="btn" id="batchProcess" disabled>⚡ Process all images</button>
+  <button class="btn alt" id="batchClear">Clear batch</button>
+ </div>
+ <div class="status" id="batchStatus" aria-live="polite">Select images to begin.</div>
+
+ <div id="batchResults" class="results" style="margin-top:15px"></div>
+ <button class="btn" id="batchZip" disabled style="width:100%;margin-top:15px">📦 Download all as ZIP</button>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
