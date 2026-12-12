@@ -1,1 +1,161 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageKit - Free Image Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f5f5ff;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#151d32}
+header h1{margin:0;color:#8c83ff;font-size:30px}
+header p{color:#aab2ca}
+main{max-width:750px;margin:30px auto;padding:15px}
+.box{background:#171f35;padding:22px;border-radius:18px;border:1px solid #303c59}
+.drop{border:2px dashed #7774c9;border-radius:15px;padding:35px 15px;text-align:center;margin-bottom:20px}
+input,select,button{padding:12px;border-radius:9px;border:1px solid #394563;background:#0d1427;color:white;width:100%;margin:7px 0}
+button{background:#7469ed;border:0;font-weight:bold;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5}
+label{display:block;color:#c1c8dc;margin-top:10px}
+.preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px}
+.card{background:#0d1427;padding:12px;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:140px;object-fit:contain}
+.card a{display:block;background:#287d68;color:white;text-align:center;padding:10px;border-radius:8px;text-decoration:none}
+small{color:#aab2ca}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ ImageKit</h1>
+<p>Free Online Image Compressor & Converter</p>
+</header>
+
+<main>
+<div class="box">
+<h2>Image Tools</h2>
+<div class="drop">
+<h3>📁 Choose Your Images</h3>
+<p>Compress, resize and convert images easily.</p>
+<input type="file" id="files" accept="image/*" multiple>
+</div>
+
+<label>Output Format</label>
+<select id="format">
+<option value="image/webp">WEBP</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+</select>
+
+<label>Image Quality: <span id="q">80</span>%</label>
+<input type="range" id="quality" min="10" max="100" value="80">
+
+<label>Width (0 = original)</label>
+<input type="number" id="width" min="0" value="0">
+
+<label>Height (0 = original)</label>
+<input type="number" id="height" min="0" value="0">
+
+<button id="process" disabled>⚡ Process Images</button>
+<button id="clear" style="background:#394563">Clear Images</button>
+
+<p id="status">Select images to get started.</p>
+<div class="preview" id="preview"></div>
+</div>
+</main>
+
+<script>
+const files=document.getElementById('files');
+const processBtn=document.getElementById('process');
+const preview=document.getElementById('preview');
+const status=document.getElementById('status');
+
+document.getElementById('quality').oninput=e=>{
+ document.getElementById('q').textContent=e.target.value;
+};
+
+files.onchange=()=>{
+ processBtn.disabled=!files.files.length;
+ status.textContent=files.files.length+' image(s) selected.';
+ preview.innerHTML='';
+};
+
+document.getElementById('clear').onclick=()=>{
+ files.value='';
+ preview.innerHTML='';
+ processBtn.disabled=true;
+ status.textContent='Images cleared.';
+};
+
+function loadImage(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>resolve({img,url});
+  img.onerror=()=>reject(new Error('Cannot open '+file.name));
+  img.src=url;
+ });
+}
+
+processBtn.onclick=async()=>{
+ processBtn.disabled=true;
+ preview.innerHTML='';
+ let count=0;
+
+ for(const file of files.files){
+  try{
+   const {img,url}=await loadImage(file);
+   let w=img.naturalWidth,h=img.naturalHeight;
+   const mw=Number(document.getElementById('width').value)||0;
+   const mh=Number(document.getElementById('height').value)||0;
+   const scale=Math.min(mw?w?mw/w:1:1,mh?h?mh/h:1:1,1);
+   w=Math.max(1,Math.round(w*scale));
+   h=Math.max(1,Math.round(h*scale));
+
+   const canvas=document.createElement('canvas');
+   canvas.width=w;
+   canvas.height=h;
+   canvas.getContext('2d').drawImage(img,0,0,w,h);
+   URL.revokeObjectURL(url);
+
+   const format=document.getElementById('format').value;
+   const quality=Number(document.getElementById('quality').value)/100;
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,quality));
+   if(!blob)throw new Error('Format not supported');
+
+   const outputURL=URL.createObjectURL(blob);
+   const extension=format==='image/png'?'.png':format==='image/jpeg'?'.jpg':'.webp';
+   const name=file.name.replace(/\.[^.]+$/,'')+extension;
+
+   const card=document.createElement('div');
+   card.className='card';
+
+   const image=document.createElement('img');
+   image.src=outputURL;
+
+   const title=document.createElement('p');
+   title.textContent=name;
+
+   const info=document.createElement('small');
+   info.textContent=(file.size/1024).toFixed(1)+' KB → '+(blob.size/1024).toFixed(1)+' KB';
+
+   const link=document.createElement('a');
+   link.href=outputURL;
+   link.download=name;
+   link.textContent='⬇ Download';
+
+   card.append(image,title,info,link);
+   preview.append(card);
+   count++;
+  }catch(error){
+   status.textContent=error.message;
+  }
+ }
+
+ status.textContent='Done! '+count+' image(s) processed.';
+ processBtn.disabled=!files.files.length;
+};
+</script>
+</body>
+</html>
+
