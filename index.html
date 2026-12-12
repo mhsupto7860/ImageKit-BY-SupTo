@@ -4,255 +4,122 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d19">
-<title>ImageKit Pro — Advanced Photo Editor</title>
+<title>ImageKit Pro — Free Image Studio</title>
 <style>
-:root{--bg:#090d19;--panel:#111a2c;--line:#293650;--text:#f5f7ff;--muted:#9aa9c2;--purple:#8878ff;--cyan:#52e0ca}
+:root{--bg:#090d19;--panel:#111a2c;--line:#293650;--text:#f5f7ff;--muted:#9aa9c2;--cyan:#52e0ca;--purple:#8878ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30265c,transparent 45%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
 header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1150px)/2));background:#090d19ee;position:sticky;top:0;z-index:5}.brand{font-size:20px;font-weight:850;display:flex;align-items:center;gap:10px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#a28aff,#4edcc9);display:grid;place-items:center;color:#101326}.pro{font-size:10px;background:#342c60;color:#c4b8ff;padding:4px 7px;border-radius:6px}
-main{max-width:1120px;margin:auto;padding:36px 16px 70px}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}h1{font-size:clamp(32px,6vw,52px);margin:12px 0;letter-spacing:-1.5px}.gradient{background:linear-gradient(100deg,#a997ff,#5ce4d1);background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.6}
-.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#141e33,#101829);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 15px 45px #0003}.panel h2{font-size:17px;margin:0 0 15px}.drop{border:2px dashed #5a5598;border-radius:14px;padding:27px 12px;text-align:center;background:#151e35}.drop.drag{border-color:var(--cyan)}.drop p,.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:750;color:white;background:linear-gradient(110deg,#8d78ff,#5c8df7)}.btn.alt{background:#283650;border:1px solid #3a4966}.btn:disabled{opacity:.45}#files{display:none}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select{width:100%;padding:10px;background:#0b1323;border:1px solid var(--line);border-radius:8px;color:var(--text);min-width:0}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1}
-.preview-wrap{margin-top:17px;background:#080e1b;border:1px solid var(--line);border-radius:12px;padding:10px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.preview-head strong{font-size:13px}.preview-head span{font-size:11px;color:var(--muted)}
-#stage{position:relative;width:100%;max-height:480px;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;background-color:#111827;background-image:linear-gradient(45deg,#202b3c 25%,transparent 25%),linear-gradient(-45deg,#202b3c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#202b3c 75%),linear-gradient(-45deg,transparent 75%,#202b3c 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+main{max-width:1120px;margin:auto;padding:32px 15px 65px}.hero{text-align:center;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}h1{font-size:clamp(32px,6vw,52px);margin:10px 0;letter-spacing:-1.5px}.gradient{background:linear-gradient(100deg,#a997ff,#5ce4d1);background-clip:text;color:transparent}.hero p,.muted{color:var(--muted);line-height:1.6;font-size:13px}
+.panel{background:linear-gradient(145deg,#141e33,#101829);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 15px 45px #0003;margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 14px}.drop{border:2px dashed #5a5598;border-radius:14px;padding:25px 12px;text-align:center;background:#151e35}.drop.drag{border-color:var(--cyan);background:#17333a}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:750;color:white;background:linear-gradient(110deg,#8d78ff,#5c8df7)}.btn.alt{background:#283650;border:1px solid #3a4966}.btn:disabled{opacity:.45;cursor:not-allowed}#singleFile,#batchFiles{display:none}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select{width:100%;padding:10px;background:#0b1323;border:1px solid var(--line);border-radius:8px;color:var(--text);min-width:0}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1;min-width:110px}
+.preview-wrap{margin-top:15px;background:#080e1b;border:1px solid var(--line);border-radius:12px;padding:10px}.preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}.preview-head strong{font-size:13px}.preview-head span{font-size:11px;color:var(--muted)}
+#stage{position:relative;width:100%;min-height:150px;max-height:480px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;background-color:#111827;background-image:linear-gradient(45deg,#202b3c 25%,transparent 25%),linear-gradient(-45deg,#202b3c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#202b3c 75%),linear-gradient(-45deg,transparent 75%,#202b3c 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
 #photo{display:block;max-width:100%;max-height:450px;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
-#cropBox{position:absolute;border:2px solid #52e0ca;box-shadow:0 0 0 9999px #0009;cursor:move;touch-action:none;display:none}
-#cropBox:before,#cropBox:after{content:"";position:absolute;inset:33.33% 0 auto;border-top:1px solid #ffffff88;border-bottom:1px solid #ffffff88;height:33.33%;pointer-events:none}
-#cropBox:after{inset:0 33.33%;border:0;border-left:1px solid #ffffff88;border-right:1px solid #ffffff88;width:33.33%;height:auto}
-.handle{position:absolute;width:16px;height:16px;background:#fff;border:2px solid #52e0ca;border-radius:4px;z-index:2;touch-action:none}
+#cropBox{position:absolute;border:2px solid var(--cyan);box-shadow:0 0 0 9999px #0009;cursor:move;touch-action:none;display:none}
+#cropBox:before{content:"";position:absolute;inset:33.33% 0;border-top:1px solid #ffffff88;border-bottom:1px solid #ffffff88;pointer-events:none}
+#cropBox:after{content:"";position:absolute;inset:0 33.33%;border-left:1px solid #ffffff88;border-right:1px solid #ffffff88;pointer-events:none}
+.handle{position:absolute;width:17px;height:17px;background:#fff;border:2px solid var(--cyan);border-radius:4px;z-index:2;touch-action:none}
 .nw{left:-8px;top:-8px;cursor:nwse-resize}.ne{right:-8px;top:-8px;cursor:nesw-resize}.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.se{right:-8px;bottom:-8px;cursor:nwse-resize}
-.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:12px}.stat{background:#0c1425;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:9px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px}.result{margin-top:18px}.result img{max-width:100%;max-height:260px;display:block;margin:10px auto;border-radius:8px}.download{display:block;text-align:center;text-decoration:none;color:white;background:#263c55;border:1px solid #3d5674;border-radius:8px;padding:11px;margin-top:10px;font-size:13px;font-weight:750}.tip{font-size:12px;color:var(--muted);line-height:1.65}.hidden{display:none!important}
-@media(max-width:760px){main{padding:25px 12px 50px}.layout{grid-template-columns:1fr}.panel{padding:15px}header{padding:0 13px}}@media(max-width:390px){.controls{grid-template-columns:1fr}}
+.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:12px}.stat{background:#0c1425;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:9px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px}.result{margin-top:17px}.result img{max-width:100%;max-height:260px;display:block;margin:10px auto;border-radius:8px}.download{display:block;text-align:center;text-decoration:none;color:white;background:#263c55;border:1px solid #3d5674;border-radius:8px;padding:11px;margin-top:10px;font-size:13px;font-weight:750}.tip{font-size:12px;color:var(--muted);line-height:1.65}.hidden{display:none!important}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:15px}.card{background:#0c1425;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.card img{width:100%;height:135px;object-fit:contain;background:#080e1b;border-radius:8px}.card-title{font-size:12px;font-weight:700;overflow-wrap:anywhere;margin:8px 0 4px}.card-info{font-size:11px;color:var(--muted)}.card .download{font-size:12px;padding:9px}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:760px){main{padding:24px 12px 50px}.panel{padding:14px}header{padding:0 13px}}@media(max-width:390px){.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">IK</div>ImageKit <span class="pro">PRO</span></div><button class="btn alt" id="theme">☼ Theme</button></header>
 <main>
-<section class="hero"><div class="eyebrow">✦ YOUR PRIVATE IMAGE STUDIO</div><h1>Images, <span class="gradient">perfected.</span></h1><p>Preview, crop by hand or exact dimensions, resize and export. Free and browser-based.</p></section>
-<section class="layout">
-<div class="panel">
-<h2>📷 Choose a photo</h2>
-<div class="drop" id="drop"><div style="font-size:34px">📸</div><strong>Choose an image to edit</strong><p>Your image stays on this device.</p><label class="btn" for="files" style="display:inline-block;cursor:pointer">Browse image</label><input id="files" type="file" accept="image/*"><div class="muted" id="fileName">No image selected</div></div>
-<div id="editor" class="hidden">
-<div class="preview-wrap">
- <div class="preview-head"><strong>Live crop preview</strong><span>Drag box to move · drag corners to resize</span></div>
- <div id="stage"><img id="photo" alt="Selected photo preview"><div id="cropBox"><i class="handle nw"></i><i class="handle ne"></i><i class="handle sw"></i><i class="handle se"></i></div></div>
- <div class="muted" id="cropInfo" style="margin-top:8px">Crop area</div>
-</div>
-<div class="controls">
- <div><label>PRESET RATIO</label><select id="ratio"><option value="free">Free crop</option><option value="1">Square 1:1</option><option value="1.333333">Landscape 4:3</option><option value=".75">Portrait 3:4</option><option value="1.777778">Wide 16:9</option><option value=".5625">Story 9:16</option></select></div>
- <div><label>ROTATE</label><select id="rotate"><option value="0">0°</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270°</option></select></div>
- <div><label>WIDTH</label><input id="outW" type="number" min="1" value="1200"></div>
- <div><label>HEIGHT</label><input id="outH" type="number" min="1" value="800"></div>
- <div><label>MEASUREMENT UNIT</label><select id="unit"><option value="px">Pixel (px)</option><option value="mm">Millimeter (mm)</option><option value="cm">Centimeter (cm)</option><option value="in">Inch (in)</option></select></div>
- <div><label>PRINT RESOLUTION (DPI)</label><select id="dpi"><option value="72">72 DPI — Screen</option><option value="150">150 DPI</option><option value="300" selected>300 DPI — Print</option><option value="600">600 DPI</option></select></div>
- <div><label>OUTPUT FORMAT</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
- <div><label>QUALITY <span id="qval">90%</span></label><input id="quality" type="range" min="10" max="100" value="90"></div>
-</div>
-<div class="row"><button class="btn alt" id="flipH">↔ Flip H</button><button class="btn alt" id="flipV">↕ Flip V</button><button class="btn alt" id="reset">Reset crop</button></div>
-<div class="row"><button class="btn" id="apply">✂️ Apply crop & preview</button><button class="btn alt" id="download" disabled>↓ Download</button></div>
-<div class="status" id="status" aria-live="polite">Adjust the crop box, then apply.</div>
-<div id="result" class="result hidden"><h3 style="font-size:15px">Final image preview</h3><img id="resultImg" alt="Final cropped image"><div class="muted" id="resultInfo"></div><a id="downloadLink" class="download" download="imagekit-edited.jpg">↓ Download edited image</a></div>
-</div>
-</div>
-<aside class="panel"><h2>✦ Image details</h2><div class="stat"><small>ORIGINAL DIMENSIONS</small><strong id="originalSize">—</strong></div><div class="stat"><small>CROP OUTPUT SIZE</small><strong id="outputSize">—</strong></div><div class="stat"><small>PRINT SIZE</small><strong id="printSize">—</strong></div><p class="tip">How mm/cm/in work: ImageKit converts your print size into pixels using the selected DPI. For print, 300 DPI is a common choice. The saved image contains pixel dimensions; physical print size also depends on the app or printer honoring its DPI metadata.</p><p class="tip">Manual crop: drag the turquoise frame to move it. Drag any corner to resize it. Preset ratios lock the crop proportions.</p></aside>
-</section>
- 
-<section class="panel" id="batchStudio" style="margin-top:20px">
- <h2>📦 ImageKit Batch Studio</h2>
- <p class="muted">Edit multiple images together. Your photos stay on your device.</p>
+<section class="hero"><div class="eyebrow">✦ YOUR PRIVATE IMAGE STUDIO</div><h1>Images, <span class="gradient">perfected.</span></h1><p>Crop, resize, convert and batch-process images. Free tools. Your photos stay on your device.</p></section>
 
- <div class="drop" id="batchDrop">
-  <div style="font-size:32px">🖼️</div>
-  <strong>Select multiple images</strong>
-  <p>Choose up to 20 images at a time</p>
-  <label class="btn" for="batchFiles" style="display:inline-block;cursor:pointer">Browse images</label>
-  <input type="file" id="batchFiles" accept="image/*" multiple>
-  <div class="muted" id="batchCount">No images selected</div>
+<section class="panel">
+<h2>✂️ Single Photo Editor</h2>
+<div class="drop" id="singleDrop"><div style="font-size:32px">📸</div><strong>Choose one photo to edit</strong><p>Your image stays on this device.</p><label class="btn" for="singleFile" style="display:inline-block;cursor:pointer">Browse image</label><input id="singleFile" type="file" accept="image/*"><div class="muted" id="singleName">No image selected</div></div>
+<div id="singleEditor" class="hidden">
+ <div class="preview-wrap">
+  <div class="preview-head"><strong>Live crop preview</strong><span>Drag frame to move · corners to resize</span></div>
+  <div id="stage"><img id="photo" alt="Photo preview"><div id="cropBox"><i class="handle nw"></i><i class="handle ne"></i><i class="handle sw"></i><i class="handle se"></i></div></div>
+  <div class="muted" id="cropInfo">Crop area</div>
  </div>
-
  <div class="controls">
-  <div>
-   <label>CROP RATIO</label>
-   <select id="batchRatio">
-    <option value="free">Original</option>
-    <option value="1">Square 1:1</option>
-    <option value="1.333333">Landscape 4:3</option>
-    <option value=".75">Portrait 3:4</option>
-    <option value="1.777778">Wide 16:9</option>
-    <option value=".5625">Story 9:16</option>
-   </select>
-  </div>
-  <div>
-   <label>OUTPUT FORMAT</label>
-   <select id="batchFormat">
-    <option value="image/webp">WEBP</option>
-    <option value="image/jpeg">JPG</option>
-    <option value="image/png">PNG</option>
-   </select>
-  </div>
-  <div>
-   <label>MAX WIDTH (px, 0 = original)</label>
-   <input id="batchWidth" type="number" min="0" value="1200">
-  </div>
-  <div>
-   <label>MAX HEIGHT (px, 0 = original)</label>
-   <input id="batchHeight" type="number" min="0" value="1200">
-  </div>
-  <div>
-   <label>QUALITY: <span id="batchQVal">85%</span></label>
-   <input id="batchQuality" type="range" min="10" max="100" value="85">
-  </div>
+  <div><label>CROP RATIO</label><select id="ratio"><option value="free">Free crop</option><option value="1">Square 1:1</option><option value="1.333333">Landscape 4:3</option><option value=".75">Portrait 3:4</option><option value="1.777778">Wide 16:9</option><option value=".5625">Story 9:16</option></select></div>
+  <div><label>ROTATE</label><select id="rotate"><option value="0">0°</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270°</option></select></div>
+  <div><label>OUTPUT WIDTH</label><input id="outW" type="number" min="1" value="1200"></div>
+  <div><label>OUTPUT HEIGHT</label><input id="outH" type="number" min="1" value="800"></div>
+  <div><label>UNIT</label><select id="unit"><option value="px">Pixel (px)</option><option value="mm">Millimeter (mm)</option><option value="cm">Centimeter (cm)</option><option value="in">Inch (in)</option></select></div>
+  <div><label>DPI</label><select id="dpi"><option value="72">72 DPI</option><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="600">600 DPI</option></select></div>
+  <div><label>FORMAT</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+  <div><label>QUALITY <span id="qval">90%</span></label><input id="quality" type="range" min="10" max="100" value="90"></div>
  </div>
+ <div class="row"><button class="btn alt" id="flipH">↔ Flip H</button><button class="btn alt" id="flipV">↕ Flip V</button><button class="btn alt" id="resetCrop">Reset</button></div>
+ <div class="row"><button class="btn" id="applyCrop">Apply crop & preview</button><button class="btn alt" id="singleDownload" disabled>Download</button></div>
+ <div class="status" id="singleStatus">Adjust the crop frame, then apply.</div>
+ <div id="singleResult" class="result hidden"><h3 style="font-size:15px">Final preview</h3><img id="resultImg" alt="Edited image"><div class="muted" id="resultInfo"></div><a id="singleLink" class="download" download="imagekit-edited.jpg">↓ Download edited image</a></div>
+</div>
+</section>
 
- <div class="row">
-  <button class="btn" id="batchProcess" disabled>⚡ Process all images</button>
-  <button class="btn alt" id="batchClear">Clear batch</button>
- </div>
- <div class="status" id="batchStatus" aria-live="polite">Select images to begin.</div>
+<section class="panel" id="batchStudio">
+<h2>📦 Batch Image Studio</h2>
+<p class="muted">Select up to 20 photos and apply the same crop, resize and format settings to all.</p>
+<div class="drop" id="batchDrop"><div style="font-size:30px">🖼️</div><strong>Select multiple images</strong><p>Choose up to 20 images</p><label class="btn" for="batchFiles" style="display:inline-block;cursor:pointer">Browse images</label><input id="batchFiles" type="file" accept="image/*" multiple><div class="muted" id="batchCount">No images selected</div></div>
+<div class="controls">
+ <div><label>CROP RATIO</label><select id="batchRatio"><option value="free">Original</option><option value="1">Square 1:1</option><option value="1.333333">Landscape 4:3</option><option value=".75">Portrait 3:4</option><option value="1.777778">Wide 16:9</option><option value=".5625">Story 9:16</option></select></div>
+ <div><label>OUTPUT FORMAT</label><select id="batchFormat"><option value="image/webp">WEBP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+ <div><label>MAX WIDTH (px, 0 = original)</label><input id="batchWidth" type="number" min="0" value="1200"></div>
+ <div><label>MAX HEIGHT (px, 0 = original)</label><input id="batchHeight" type="number" min="0" value="1200"></div>
+ <div><label>QUALITY <span id="batchQVal">85%</span></label><input id="batchQuality" type="range" min="10" max="100" value="85"></div>
+</div>
+<div class="row"><button class="btn" id="batchProcess" disabled>⚡ Process all images</button><button class="btn alt" id="batchClear">Clear batch</button></div>
+<div class="status" id="batchStatus">Select images to begin.</div>
+<div id="batchResults" class="results"></div>
+<button class="btn" id="batchZip" disabled style="width:100%;margin-top:15px">📦 Download all as ZIP</button>
+</section>
 
- <div id="batchResults" class="results" style="margin-top:15px"></div>
- <button class="btn" id="batchZip" disabled style="width:100%;margin-top:15px">📦 Download all as ZIP</button>
+<section class="panel">
+<h2>🔒 Privacy & size information</h2>
+<div class="stat"><small>IMAGE PROCESSING</small><strong>On your device</strong></div>
+<p class="tip">Your photos are processed in your browser and are not uploaded to an ImageKit server. Millimeter, centimeter and inch sizes are converted using the selected DPI. Browser canvas exports pixel dimensions; physical print size depends on software or printers honoring DPI metadata.</p>
 </section>
 </main>
+<footer>© 2026 ImageKit Pro · Made with care by SupTo · Free browser-based image tools</footer>
+
 <script>
 const $=id=>document.getElementById(id);
 let source=null,sourceURL=null,finalURL=null,flipX=false,flipY=false;
 let crop={x:0,y:0,w:1,h:1},drag=null,display={left:0,top:0,w:0,h:0};
 function revoke(url){if(url)URL.revokeObjectURL(url)}
-function dimensions(){if(!source)return;return {w:source.naturalWidth,h:source.naturalHeight}}
-function unitFactor(){const dpi=Number($('dpi').value);const u=$('unit').value;return u==='px'?1:u==='mm'?dpi/25.4:u==='cm'?dpi/2.54:dpi}
-function readOutputPixels(){const f=unitFactor();return {w:Math.max(1,Math.round((Number($('outW').value)||1)*f)),h:Math.max(1,Math.round((Number($('outH').value)||1)*f))}}
-function updateLabels(){
- if(!source)return;
- const d=dimensions(),p=readOutputPixels(),dpi=Number($('dpi').value);
- $('originalSize').textContent=d.w+' × '+d.h+' px';
- $('outputSize').textContent=p.w+' × '+p.h+' px';
- $('printSize').textContent=(p.w/dpi).toFixed(2)+' × '+(p.h/dpi).toFixed(2)+' in';
- $('cropInfo').textContent='Selected area: '+Math.round(crop.w*d.w)+' × '+Math.round(crop.h*d.h)+' px';
-}
-function setCrop(ratio){
- const d=dimensions();if(!d)return;
- let w=1,h=1;
- if(ratio){if(d.w/d.h>ratio)w=d.h*ratio/d.w;else h=d.w/ratio}
- crop={x:(1-w)/2,y:(1-h)/2,w,h};drawCrop();updateLabels();
-}
-function drawCrop(){
- if(!source)return;
- const stage=$('stage'),img=$('photo'),box=$('cropBox');
- const sr=stage.getBoundingClientRect(),ir=img.getBoundingClientRect();
- display={left:ir.left-sr.left,top:ir.top-sr.top,w:ir.width,h:ir.height};
- box.style.display='block';
- box.style.left=(display.left+crop.x*display.w)+'px';
- box.style.top=(display.top+crop.y*display.h)+'px';
- box.style.width=(crop.w*display.w)+'px';
- box.style.height=(crop.h*display.h)+'px';
- updateLabels();
-}
+function unitFactor(){const dpi=Number($('dpi').value),u=$('unit').value;return u==='px'?1:u==='mm'?dpi/25.4:u==='cm'?dpi/2.54:dpi}
+function outputPixels(){const f=unitFactor();return{w:Math.max(1,Math.round((Number($('outW').value)||1)*f)),h:Math.max(1,Math.round((Number($('outH').value)||1)*f))}}
+function updateCropInfo(){if(!source)return;const w=source.naturalWidth,h=source.naturalHeight,p=outputPixels(),dpi=Number($('dpi').value);$('cropInfo').textContent='Selected area: '+Math.round(crop.w*w)+' × '+Math.round(crop.h*h)+' px';$('originalSize')?.textContent; $('outputInfo')?.textContent;$('singleStatus').textContent='Output: '+p.w+' × '+p.h+' px · Print size: '+(p.w/dpi).toFixed(2)+' × '+(p.h/dpi).toFixed(2)+' in';}
 function clampCrop(){crop.w=Math.max(.04,Math.min(1,crop.w));crop.h=Math.max(.04,Math.min(1,crop.h));crop.x=Math.max(0,Math.min(1-crop.w,crop.x));crop.y=Math.max(0,Math.min(1-crop.h,crop.y))}
-function loadFile(file){
- if(!file||!file.type.startsWith('image/'))return;
- revoke(sourceURL);revoke(finalURL);sourceURL=URL.createObjectURL(file);finalURL=null;
- const img=new Image();
- img.onload=()=>{
-  source=img;$('photo').src=sourceURL;$('fileName').textContent=file.name;
-  $('editor').classList.remove('hidden');$('result').classList.add('hidden');
-  $('rotate').value='0';flipX=false;flipY=false;
-  $('outW').value=img.naturalWidth;$('outH').value=img.naturalHeight;
-  $('ratio').value='free';setCrop(null);
-  requestAnimationFrame(drawCrop);
-  $('status').textContent='Image loaded. Drag the crop frame or set exact dimensions.';
- };
- img.onerror=()=>{$('status').textContent='Could not open this image.'};
- img.src=sourceURL;
-}
-$('files').onchange=e=>loadFile(e.target.files[0]);
-$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};
-$('drop').ondragleave=()=> $('drop').classList.remove('drag');
-$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');loadFile(e.dataTransfer.files[0])};
-$('ratio').onchange=()=>{const v=$('ratio').value;setCrop(v==='free'?null:Number(v))};
-$('photo').onload=()=>requestAnimationFrame(drawCrop);
-window.addEventListener('resize',()=>requestAnimationFrame(drawCrop));
-$('unit').onchange=()=>{updateLabels()};
-$('dpi').onchange=()=>updateLabels();
-['outW','outH'].forEach(id=>$(id).oninput=updateLabels);
-$('quality').oninput=()=> $('qval').textContent=$('quality').value+'%';
-$('rotate').onchange=()=>{
- if(!source)return;
- const a=Number($('rotate').value);
- const ratio=$('ratio').value;
- const d=dimensions();
- const rotated=a%180!==0;
- const aspect=rotated?d.h/d.w:d.w/d.h;
- if(ratio==='free')setCrop(null);else setCrop(Number(ratio));
- $('status').textContent='Rotation will be applied when you export.';
- drawCrop();
-};
-$('flipH').onclick=()=>{flipX=!flipX;$('flipH').textContent=flipX?'↔ Flip H: ON':'↔ Flip H';};
-$('flipV').onclick=()=>{flipY=!flipY;$('flipV').textContent=flipY?'↕ Flip V: ON':'↕ Flip V';};
-$('reset').onclick=()=>{if(!source)return;$('ratio').value='free';$('rotate').value='0';flipX=false;flipY=false;$('flipH').textContent='↔ Flip H';$('flipV').textContent='↕ Flip V';setCrop(null);$('result').classList.add('hidden');};
-function pointerDown(e){
- if(!source)return;
- const t=e.target,handle=t.classList.contains('handle')?t:null;
- const r=$('cropBox').getBoundingClientRect();
- drag={type:handle?'resize':'move',corner:handle?[...handle.classList].find(c=>['nw','ne','sw','se'].includes(c)):null,startX:e.clientX,startY:e.clientY,initial:{...crop}};
- e.preventDefault();$('cropBox').setPointerCapture?.(e.pointerId);
-}
-function pointerMove(e){
- if(!drag)return;
- const dx=(e.clientX-drag.startX)/display.w,dy=(e.clientY-drag.startY)/display.h;
- const c={...drag.initial},ratio=$('ratio').value==='free'?null:Number($('ratio').value);
- if(drag.type==='move'){c.x+=dx;c.y+=dy;}
- else{
-  const k=drag.corner;
-  if(k.includes('e'))c.w+=dx;else{c.x+=dx;c.w-=dx}
-  if(k.includes('s'))c.h+=dy;else{c.y+=dy;c.h-=dy}
-  if(ratio){
-   const signX=k.includes('e')?1:-1,signY=k.includes('s')?1:-1;
-   // Preserve the selected ratio in source-image coordinates.
-   const target=ratio/(display.w/display.h);
-   const anchorX=k.includes('e')?c.x:c.x+c.w;
-   const anchorY=k.includes('s')?c.y:c.y+c.h;
-   if(Math.abs(dx)>Math.abs(dy))c.h=c.w/target;else c.w=c.h*target;
-   if(k.includes('w'))c.x=anchorX-c.w;
-   if(k.includes('n'))c.y=anchorY-c.h;
-  }
- }
- crop=c;clampCrop();drawCrop();
-}
-function pointerUp(){drag=null}
-$('cropBox').addEventListener('pointerdown',pointerDown);
-window.addEventListener('pointermove',pointerMove);
-window.addEventListener('pointerup',pointerUp);
-$('apply').onclick=async()=>{
- if(!source)return;
- const d=dimensions(),p=readOutputPixels(),angle=Number($('rotate').value);
- const sx=Math.round(crop.x*d.w),sy=Math.round(crop.y*d.h),sw=Math.max(1,Math.round(crop.w*d.w)),sh=Math.max(1,Math.round(crop.h*d.h));
- const rot=angle%180!==0;
- const canvas=document.createElement('canvas');canvas.width=p.w;canvas.height=p.h;
- const ctx=canvas.getContext('2d');
- const mime=$('format').value;
- if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,p.w,p.h)}
- ctx.translate(p.w/2,p.h/2);ctx.rotate(angle*Math.PI/180);ctx.scale(flipX?-1:1,flipY?-1:1);
- const drawW=rot?p.h:p.w,drawH=rot?p.w:p.h;
- ctx.drawImage(source,sx,sy,sw,sh,-drawW/2,-drawH/2,drawW,drawH);
- $('status').textContent='Creating preview…';
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,Number($('quality').value)/100));
- if(!blob){$('status').textContent='Could not export this image format.';return}
- revoke(finalURL);finalURL=URL.createObjectURL(blob);
- $('resultImg').src=finalURL;$('result').classList.remove('hidden');
- const ext=mime==='image/jpeg'?'jpg':mime.split('/')[1];
- $('downloadLink').href=finalURL;$('downloadLink').download='imagekit-crop.'+ext;
- $('resultInfo').textContent=p.w+' × '+p.h+' px · '+(blob.size/1024).toFixed(1)+' KB · '+$('dpi').value+' DPI setting';
- $('download').disabled=false;$('status').textContent='Preview ready! Check the result below before downloading.';
-};
-$('download').onclick=()=>{if(finalURL){const a=document.createElement('a');a.href=finalURL;a.download=$('downloadLink').download;a.click()}};
-$('theme').onclick=()=>{
- const light=document.body.dataset.theme!=='light';document.body.dataset.theme=light?'light':'dark';
- document.body.style.background=light?'#edf1fa':'radial-gradient(ellipse at 50% -20%,#30265c,transparent 45%),#090d19';
- document.body.style.color=light?'#17223b':'#f5f7ff';
- document.querySelectorAll('.panel').forEach(p=>{p.style.background=light?'#fff':'linear-gradient(145deg,#141e33,#101829)';p.style.color=light?'#17223b':'#f5f7ff'});
- $('theme').textContent=light?'☾ Theme':'☼ Theme';
-};
+function drawCrop(){if(!source)return;const stage=$('stage'),img=$('photo'),box=$('cropBox'),sr=stage.getBoundingClientRect(),ir=img.getBoundingClientRect();display={left:ir.left-sr.left,top:ir.top-sr.top,w:ir.width,h:ir.height};box.style.display='block';box.style.left=(display.left+crop.x*display.w)+'px';box.style.top=(display.top+crop.y*display.h)+'px';box.style.width=(crop.w*display.w)+'px';box.style.height=(crop.h*display.h)+'px';updateCropInfo()}
+function setCrop(ratio){if(!source)return;let w=1,h=1;if(ratio){if(source.naturalWidth/source.naturalHeight>ratio)w=source.naturalHeight*ratio/source.naturalWidth;else h=source.naturalWidth/ratio/source.naturalHeight}crop={x:(1-w)/2,y:(1-h)/2,w,h};drawCrop()}
+function loadSingle(file){if(!file||!file.type.startsWith('image/'))return;revoke(sourceURL);revoke(finalURL);sourceURL=URL.createObjectURL(file);finalURL=null;const img=new Image();img.onload=()=>{source=img;$('photo').src=sourceURL;$('singleName').textContent=file.name;$('singleEditor').classList.remove('hidden');$('singleResult').classList.add('hidden');$('rotate').value='0';flipX=false;flipY=false;$('outW').value=img.naturalWidth;$('outH').value=img.naturalHeight;$('ratio').value='free';setCrop(null);requestAnimationFrame(drawCrop);$('singleStatus').textContent='Image ready. Move or resize the crop frame.'};img.onerror=()=>$('singleStatus').textContent='Could not open this image.';img.src=sourceURL}
+$('singleFile').onchange=e=>loadSingle(e.target.files[0]);
+$('singleDrop').ondragover=e=>{e.preventDefault();$('singleDrop').classList.add('drag')};$('singleDrop').ondragleave=()=>$('singleDrop').classList.remove('drag');$('singleDrop').ondrop=e=>{e.preventDefault();$('singleDrop').classList.remove('drag');loadSingle(e.dataTransfer.files[0])};
+$('ratio').onchange=()=>setCrop($('ratio').value==='free'?null:Number($('ratio').value));
+$('photo').onload=()=>requestAnimationFrame(drawCrop);window.addEventListener('resize',()=>requestAnimationFrame(drawCrop));
+$('unit').onchange=updateCropInfo;$('dpi').onchange=updateCropInfo;['outW','outH'].forEach(id=>$(id).oninput=updateCropInfo);$('quality').oninput=()=>$('qval').textContent=$('quality').value+'%';
+$('rotate').onchange=()=>{if(source){$('singleStatus').textContent='Rotation will be applied on export. Crop preview frame stays in original orientation.'}};
+$('flipH').onclick=()=>{flipX=!flipX;$('flipH').textContent=flipX?'↔ Flip H: ON':'↔ Flip H'};$('flipV').onclick=()=>{flipY=!flipY;$('flipV').textContent=flipY?'↕ Flip V: ON':'↕ Flip V'};
+$('resetCrop').onclick=()=>{if(!source)return;$('ratio').value='free';$('rotate').value='0';flipX=false;flipY=false;$('flipH').textContent='↔ Flip H';$('flipV').textContent='↕ Flip V';setCrop(null);$('singleResult').classList.add('hidden')};
+function pointerDown(e){if(!source)return;const h=e.target.classList.contains('handle')?e.target:null;const corner=h?[...h.classList].find(c=>['nw','ne','sw','se'].includes(c)):null;drag={type:h?'resize':'move',corner,startX:e.clientX,startY:e.clientY,initial:{...crop}};e.preventDefault();$('cropBox').setPointerCapture(e.pointerId)}
+function pointerMove(e){if(!drag)return;const dx=(e.clientX-drag.startX)/display.w,dy=(e.clientY-drag.startY)/display.h,c={...drag.initial},ratio=$('ratio').value==='free'?null:Number($('ratio').value);if(drag.type==='move'){c.x+=dx;c.y+=dy}else{const k=drag.corner,ax=k.includes('e')?c.x:c.x+c.w,ay=k.includes('s')?c.y:c.y+c.h;if(k.includes('e'))c.w+=dx;else{c.x+=dx;c.w-=dx}if(k.includes('s'))c.h+=dy;else{c.y+=dy;c.h-=dy}if(ratio){const target=ratio/(display.w/display.h);if(Math.abs(dx)>Math.abs(dy))c.h=c.w/target;else c.w=c.h*target;if(k.includes('w'))c.x=ax-c.w;if(k.includes('n'))c.y=ay-c.h}}crop=c;clampCrop();drawCrop()}
+$('cropBox').addEventListener('pointerdown',pointerDown);window.addEventListener('pointermove',pointerMove);window.addEventListener('pointerup',()=>drag=null);
+$('applyCrop').onclick=async()=>{if(!source)return;const p=outputPixels(),d={w:source.naturalWidth,h:source.naturalHeight},sx=Math.round(crop.x*d.w),sy=Math.round(crop.y*d.h),sw=Math.max(1,Math.round(crop.w*d.w)),sh=Math.max(1,Math.round(crop.h*d.h)),angle=Number($('rotate').value),rot=angle%180!==0,mime=$('format').value,canvas=document.createElement('canvas');canvas.width=p.w;canvas.height=p.h;const ctx=canvas.getContext('2d');if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,p.w,p.h)}ctx.translate(p.w/2,p.h/2);ctx.rotate(angle*Math.PI/180);ctx.scale(flipX?-1:1,flipY?-1:1);const dw=rot?p.h:p.w,dh=rot?p.w:p.h;ctx.drawImage(source,sx,sy,sw,sh,-dw/2,-dh/2,dw,dh);$('singleStatus').textContent='Creating preview…';const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,Number($('quality').value)/100));if(!blob){$('singleStatus').textContent='Export failed';return}revoke(finalURL);finalURL=URL.createObjectURL(blob);$('resultImg').src=finalURL;$('singleResult').classList.remove('hidden');const ext=blob.type==='image/jpeg'?'jpg':blob.type.split('/')[1];$('singleLink').href=finalURL;$('singleLink').download='imagekit-edited.'+ext;$('resultInfo').textContent=p.w+' × '+p.h+' px · '+(blob.size/1024).toFixed(1)+' KB · '+$('dpi').value+' DPI setting';$('singleDownload').disabled=false;$('singleStatus').textContent='Preview ready. Check before downloading.'};
+$('singleDownload').onclick=()=>{if(finalURL){const a=document.createElement('a');a.href=finalURL;a.download=$('singleLink').download;a.click()}};
+
+/* Batch Studio */
+let batchSelected=[],batchOutputs=[];
+function clearBatchOutputs(){batchOutputs.forEach(x=>URL.revokeObjectURL(x.url));batchOutputs=[];$('batchResults').innerHTML='';$('batchZip').disabled=true}
+function chooseBatch(files){clearBatchOutputs();batchSelected=Array.from(files).filter(f=>f.type.startsWith('image/')).slice(0,20);$('batchCount').textContent=batchSelected.length+' image(s) selected';$('batchProcess').disabled=!batchSelected.length;$('batchStatus').textContent=batchSelected.length?'Ready to process '+batchSelected.length+' images.':'No supported images selected.'}
+$('batchFiles').onchange=e=>chooseBatch(e.target.files);$('batchDrop').ondragover=e=>{e.preventDefault();$('batchDrop').classList.add('drag')};$('batchDrop').ondragleave=()=>$('batchDrop').classList.remove('drag');$('batchDrop').ondrop=e=>{e.preventDefault();$('batchDrop').classList.remove('drag');chooseBatch(e.dataTransfer.files)};$('batchQuality').oninput=()=>$('batchQVal').textContent=$('batchQuality').value+'%';
+$('batchClear').onclick=()=>{clearBatchOutputs();batchSelected=[];$('batchFiles').value='';$('batchCount').textContent='No images selected';$('batchProcess').disabled=true;$('batchStatus').textContent='Batch cleared.'};
+function loadBatchImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Cannot open '+file.name))};img.src=url})}
+function batchName(name,mime){return name.replace(/\.[^.]+$/,'')+'.'+(mime==='image/jpeg'?'jpg':mime==='image/png'?'png':'webp')}
+$('batchProcess').onclick=async()=>{if(!batchSelected.length)return;clearBatchOutputs();const files=[...batchSelected],ratio=$('batchRatio').value,mime=$('batchFormat').value,q=Number($('batchQuality').value)/100,mw=Math.max(0,Number($('batchWidth').value)||0),mh=Math.max(0,Number($('batchHeight').value)||0);$('batchProcess').disabled=true;let errors=0;for(let i=0;i<files.length;i++){const file=files[i];$('batchStatus').textContent='Processing '+(i+1)+' of '+files.length+': '+file.name;try{const img=await loadBatchImage(file);let sx=0,sy=0,sw=img.naturalWidth,sh=img.naturalHeight;if(ratio!=='free'){const r=Number(ratio);if(sw/sh>r){const nw=sh*r;sx=(sw-nw)/2;sw=nw}else{const nh=sw/r;sy=(sh-nh)/2;sh=nh}}const scale=Math.min(mw?mw/sw:1,mh?mh/sh:1,1),w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,q));if(!blob)throw new Error('Export failed');const actual=blob.type||mime,url=URL.createObjectURL(blob),name=batchName(file.name,actual);batchOutputs.push({blob,url,name});const card=document.createElement('article');card.className='card';const preview=document.createElement('img');preview.src=url;preview.alt='Processed preview';const title=document.createElement('div');title.className='card-title';title.textContent=name;const info=document.createElement('div');info.className='card-info';info.textContent=w+' × '+h+' px · '+(blob.size/1024).toFixed(1)+' KB';const link=document.createElement('a');link.className='download';link.href=url;link.download=name;link.textContent='↓ Download';card.append(preview,title,info,link);$('batchResults').append(card)}catch(err){errors++;const p=document.createElement('p');p.className='tip';p.textContent=file.name+': '+err.message;$('batchResults').append(p)}}$('batchStatus').textContent=batchOutputs.length+' successful · '+errors+' failed.';$('batchZip').disabled=!batchOutputs.length;$('batchProcess').disabled=!batchSelected.length};
+$('batchZip').onclick=async()=>{if(!batchOutputs.length)return;const btn=$('batchZip');btn.disabled=true;btn.textContent='Preparing ZIP…';try{if(!window.JSZip){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}const zip=new JSZip();batchOutputs.forEach(x=>zip.file(x.name,x.blob));const blob=await zip.generateAsync({type:'blob'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ImageKit-Batch-Images.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);btn.textContent='✓ ZIP downloaded'}catch(e){btn.textContent='ZIP failed — try again';alert('ZIP library could not load. Check your internet connection.')}btn.disabled=false};
+
+$('theme').onclick=()=>{const light=document.body.dataset.theme!=='light';document.body.dataset.theme=light?'light':'dark';document.body.style.background=light?'#edf1fa':'radial-gradient(ellipse at 50% -20%,#30265c,transparent 45%),#090d19';document.body.style.color=light?'#17223b':'#f5f7ff';document.querySelectorAll('.panel').forEach(p=>{p.style.background=light?'#fff':'linear-gradient(145deg,#141e33,#101829)';p.style.color=light?'#17223b':'#f5f7ff'});$('theme').textContent=light?'☾ Theme':'☼ Theme'};
 </script>
 </body>
 </html>
