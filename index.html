@@ -1,519 +1,201 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d19">
-<title>ImageKit Pro — Free Image Studio</title>
+<title>ImageKit Pro — Advanced Photo Editor</title>
 <style>
-:root{
- --bg:#090d19;--panel:#111a2c;--panel2:#172239;
- --line:#293650;--text:#f5f7ff;--muted:#9aa9c2;
- --purple:#8878ff;--cyan:#52e0ca;--green:#42d6a0;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at 50% -20%,#30265c,transparent 45%),var(--bg);
- color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
- min-height:70px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- padding:12px max(5%,calc((100% - 1150px)/2));
- background:#090d19dd;position:sticky;top:0;z-index:5;
-}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850}
-.logo{
- width:40px;height:40px;border-radius:12px;
- background:linear-gradient(135deg,#a28aff,#4edcc9);
- display:grid;place-items:center;color:#101326;font-weight:950;
-}
-.pro{font-size:10px;padding:4px 7px;border-radius:6px;background:#342c60;color:#c4b8ff}
-.iconbtn,.secondary{
- border:1px solid var(--line);background:#283650;color:var(--text);
- padding:10px 13px;border-radius:10px;
-}
-main{max-width:1120px;margin:auto;padding:45px 20px 75px}
-.hero{text-align:center;margin-bottom:32px}
-.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.1;letter-spacing:-2px;margin:14px 0}
-.gradient{
- background:linear-gradient(100deg,#a997ff,#5ce4d1);
- background-clip:text;color:transparent;
-}
-.hero p{color:var(--muted);line-height:1.7;max-width:620px;margin:12px auto}
-.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
-.pill{font-size:12px;color:#c6d0e3;border:1px solid var(--line);background:#111a2c;padding:8px 13px;border-radius:30px}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:18px}
-.panel{
- background:linear-gradient(145deg,#141e33,#101829);
- border:1px solid var(--line);border-radius:18px;padding:21px;
- box-shadow:0 20px 55px #0003;
-}
-.panel h2{font-size:17px;margin:0 0 17px}
-.drop{
- border:2px dashed #5a5598;border-radius:15px;
- background:linear-gradient(145deg,#1a2140,#121b30);
- padding:35px 15px;text-align:center;
-}
-.drop.drag{border-color:var(--cyan);background:#17333a}
-.upload-icon{font-size:36px}
-.drop h3{margin:12px 0 7px}
-.drop p{color:var(--muted);font-size:13px}
-.primary,.secondary{
- border-radius:10px;padding:12px 16px;font-weight:750;
-}
-.primary{border:0;color:white;background:linear-gradient(110deg,#8d78ff,#5c8df7)}
-.primary:disabled{opacity:.4;cursor:not-allowed}
-#files{display:none}
-.file-name{font-size:12px;color:var(--cyan);margin-top:12px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
-label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}
-select,input[type=number]{
- width:100%;background:#0b1323;border:1px solid var(--line);
- border-radius:9px;padding:11px;color:var(--text);outline:none;
-}
-input[type=range]{width:100%;accent-color:var(--purple)}
-.quality-value{color:var(--cyan);font-weight:800}
-.actions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}
-.actions button{flex:1;min-width:115px}
-.editor{
- margin-top:22px;padding:16px;border:1px solid var(--line);
- border-radius:13px;background:#0c1425;
-}
-.editor h3{font-size:15px;margin:0 0 12px}
-.editor .controls{margin-top:0}
-.editor .secondary{font-size:12px}
-.tip{color:var(--muted);font-size:12px;line-height:1.7}
-.statbox{background:#0c1425;border:1px solid var(--line);padding:13px;border-radius:11px;margin-top:10px}
-.statbox small{color:var(--muted);display:block;font-size:11px}
-.statbox strong{font-size:21px;display:block;margin-top:5px}
-.side-section{margin-bottom:22px}
-.side-section:last-child{margin-bottom:0}
-.status{color:var(--muted);font-size:12px;margin-top:13px;min-height:18px}
-.results-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
-.results-head h2{font-size:19px;margin:0}
-.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
-.card{background:#111b2e;border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.compare figure{margin:0;background:#080e1b;border-radius:8px;overflow:hidden}
-.compare img{width:100%;height:125px;object-fit:contain}
-.compare figcaption{font-size:10px;color:var(--muted);padding:5px;text-align:center}
-.card-title{font-size:13px;font-weight:750;overflow-wrap:anywhere;margin:12px 0 5px}
-.card-info{font-size:11px;color:var(--muted);line-height:1.7}
-.saved{font-size:12px;color:var(--green);font-weight:800;margin-top:5px}
-.download{
- display:block;text-align:center;text-decoration:none;color:white;
- background:#263c55;border:1px solid #3d5674;border-radius:8px;
- padding:10px;margin-top:12px;font-size:12px;font-weight:750;
-}
-.empty{text-align:center;padding:35px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:13px}
-footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:12px}
-@media(max-width:760px){
- main{padding:32px 13px 55px}
- .layout{grid-template-columns:1fr}
- .panel{padding:16px}
- header{padding:10px 14px}
-}
-@media(max-width:390px){.controls{grid-template-columns:1fr}}
+:root{--bg:#090d19;--panel:#111a2c;--line:#293650;--text:#f5f7ff;--muted:#9aa9c2;--purple:#8878ff;--cyan:#52e0ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30265c,transparent 45%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1150px)/2));background:#090d19ee;position:sticky;top:0;z-index:5}.brand{font-size:20px;font-weight:850;display:flex;align-items:center;gap:10px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#a28aff,#4edcc9);display:grid;place-items:center;color:#101326}.pro{font-size:10px;background:#342c60;color:#c4b8ff;padding:4px 7px;border-radius:6px}
+main{max-width:1120px;margin:auto;padding:36px 16px 70px}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}h1{font-size:clamp(32px,6vw,52px);margin:12px 0;letter-spacing:-1.5px}.gradient{background:linear-gradient(100deg,#a997ff,#5ce4d1);background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#141e33,#101829);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 15px 45px #0003}.panel h2{font-size:17px;margin:0 0 15px}.drop{border:2px dashed #5a5598;border-radius:14px;padding:27px 12px;text-align:center;background:#151e35}.drop.drag{border-color:var(--cyan)}.drop p,.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:750;color:white;background:linear-gradient(110deg,#8d78ff,#5c8df7)}.btn.alt{background:#283650;border:1px solid #3a4966}.btn:disabled{opacity:.45}#files{display:none}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select{width:100%;padding:10px;background:#0b1323;border:1px solid var(--line);border-radius:8px;color:var(--text);min-width:0}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1}
+.preview-wrap{margin-top:17px;background:#080e1b;border:1px solid var(--line);border-radius:12px;padding:10px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.preview-head strong{font-size:13px}.preview-head span{font-size:11px;color:var(--muted)}
+#stage{position:relative;width:100%;max-height:480px;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;background-color:#111827;background-image:linear-gradient(45deg,#202b3c 25%,transparent 25%),linear-gradient(-45deg,#202b3c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#202b3c 75%),linear-gradient(-45deg,transparent 75%,#202b3c 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+#photo{display:block;max-width:100%;max-height:450px;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
+#cropBox{position:absolute;border:2px solid #52e0ca;box-shadow:0 0 0 9999px #0009;cursor:move;touch-action:none;display:none}
+#cropBox:before,#cropBox:after{content:"";position:absolute;inset:33.33% 0 auto;border-top:1px solid #ffffff88;border-bottom:1px solid #ffffff88;height:33.33%;pointer-events:none}
+#cropBox:after{inset:0 33.33%;border:0;border-left:1px solid #ffffff88;border-right:1px solid #ffffff88;width:33.33%;height:auto}
+.handle{position:absolute;width:16px;height:16px;background:#fff;border:2px solid #52e0ca;border-radius:4px;z-index:2;touch-action:none}
+.nw{left:-8px;top:-8px;cursor:nwse-resize}.ne{right:-8px;top:-8px;cursor:nesw-resize}.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.se{right:-8px;bottom:-8px;cursor:nwse-resize}
+.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:12px}.stat{background:#0c1425;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:9px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px}.result{margin-top:18px}.result img{max-width:100%;max-height:260px;display:block;margin:10px auto;border-radius:8px}.download{display:block;text-align:center;text-decoration:none;color:white;background:#263c55;border:1px solid #3d5674;border-radius:8px;padding:11px;margin-top:10px;font-size:13px;font-weight:750}.tip{font-size:12px;color:var(--muted);line-height:1.65}.hidden{display:none!important}
+@media(max-width:760px){main{padding:25px 12px 50px}.layout{grid-template-columns:1fr}.panel{padding:15px}header{padding:0 13px}}@media(max-width:390px){.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="logo">IK</div>ImageKit <span class="pro">PRO</span></div>
- <button class="iconbtn" id="theme">☼ Theme</button>
-</header>
-
+<header><div class="brand"><div class="logo">IK</div>ImageKit <span class="pro">PRO</span></div><button class="btn alt" id="theme">☼ Theme</button></header>
 <main>
-<section class="hero">
- <div class="eyebrow">✦ YOUR PRIVATE IMAGE STUDIO</div>
- <h1>Images, <span class="gradient">perfected.</span></h1>
- <p>Compress, resize, crop, rotate and convert your images. Free tools. No uploads. Your files stay on your device.</p>
- <div class="stats">
-  <span class="pill">🔒 Private processing</span>
-  <span class="pill">⚡ Fast & free</span>
-  <span class="pill">📱 Mobile friendly</span>
- </div>
-</section>
-
+<section class="hero"><div class="eyebrow">✦ YOUR PRIVATE IMAGE STUDIO</div><h1>Images, <span class="gradient">perfected.</span></h1><p>Preview, crop by hand or exact dimensions, resize and export. Free and browser-based.</p></section>
 <section class="layout">
 <div class="panel">
- <h2>✦ Upload your images</h2>
- <div class="drop" id="drop">
-  <div class="upload-icon">📸</div>
-  <h3>Drop images here</h3>
-  <p>or choose files from your device</p>
-  <label class="primary" for="files" style="display:inline-block;cursor:pointer;margin-top:10px">Browse images</label>
-  <input id="files" type="file" accept="image/*" multiple>
-  <div class="file-name" id="fileName">No files selected</div>
- </div>
-
- <div class="editor">
-  <h3>✂️ Photo Editor</h3>
-  <div class="controls">
-   <div>
-    <label>CROP RATIO</label>
-    <select id="aspect">
-     <option value="free">Original / Free</option>
-     <option value="1:1">Square 1:1</option>
-     <option value="4:3">Landscape 4:3</option>
-     <option value="3:4">Portrait 3:4</option>
-     <option value="16:9">Wide 16:9</option>
-     <option value="9:16">Story 9:16</option>
-    </select>
-   </div>
-   <div>
-    <label>ROTATE</label>
-    <select id="rotate">
-     <option value="0">No rotation</option>
-     <option value="90">90° clockwise</option>
-     <option value="180">180°</option>
-     <option value="270">90° counter-clockwise</option>
-    </select>
-   </div>
-  </div>
-  <div class="actions">
-   <button class="secondary" id="flipH">↔ Flip horizontal</button>
-   <button class="secondary" id="flipV">↕ Flip vertical</button>
-   <button class="secondary" id="resetEdit">Reset edits</button>
-  </div>
-  <p class="tip">Crop ratio makes a centered crop. Rotate and flip are applied before export.</p>
- </div>
-
- <div class="controls">
-  <div>
-   <label>OUTPUT FORMAT</label>
-   <select id="format">
-    <option value="image/webp">WEBP — Recommended</option>
-    <option value="image/jpeg">JPG — Universal</option>
-    <option value="image/png">PNG — Lossless</option>
-   </select>
-  </div>
-  <div>
-   <label>QUALITY <span class="quality-value" id="qval">82%</span></label>
-   <input id="quality" type="range" min="10" max="100" value="82">
-  </div>
-  <div>
-   <label>MAX WIDTH (0 = original)</label>
-   <input id="width" type="number" min="0" max="12000" value="0">
-  </div>
-  <div>
-   <label>MAX HEIGHT (0 = original)</label>
-   <input id="height" type="number" min="0" max="12000" value="0">
-  </div>
- </div>
-
- <div class="actions">
-  <button class="primary" id="process" disabled>⚡ Process images</button>
-  <button class="secondary" id="clear">Clear all</button>
- </div>
- <div class="status" id="status" aria-live="polite">Choose images to begin.</div>
+<h2>📷 Choose a photo</h2>
+<div class="drop" id="drop"><div style="font-size:34px">📸</div><strong>Choose an image to edit</strong><p>Your image stays on this device.</p><label class="btn" for="files" style="display:inline-block;cursor:pointer">Browse image</label><input id="files" type="file" accept="image/*"><div class="muted" id="fileName">No image selected</div></div>
+<div id="editor" class="hidden">
+<div class="preview-wrap">
+ <div class="preview-head"><strong>Live crop preview</strong><span>Drag box to move · drag corners to resize</span></div>
+ <div id="stage"><img id="photo" alt="Selected photo preview"><div id="cropBox"><i class="handle nw"></i><i class="handle ne"></i><i class="handle sw"></i><i class="handle se"></i></div></div>
+ <div class="muted" id="cropInfo" style="margin-top:8px">Crop area</div>
 </div>
-
-<aside class="panel">
- <div class="side-section">
-  <h2>✦ Your workspace</h2>
-  <div class="statbox"><small>SELECTED IMAGES</small><strong id="total">0</strong></div>
-  <div class="statbox"><small>PROCESSED IMAGES</small><strong id="done">0</strong></div>
-  <div class="statbox"><small>TOTAL SIZE CHANGE</small><strong id="saved">—</strong></div>
- </div>
- <div class="side-section">
-  <h2>✦ Quick guide</h2>
-  <p class="tip">01 — Select your images.</p>
-  <p class="tip">02 — Crop, rotate or flip if needed.</p>
-  <p class="tip">03 — Choose format, quality and dimensions.</p>
-  <p class="tip">04 — Process and download.</p>
- </div>
- <div class="side-section">
-  <h2>🔒 Privacy first</h2>
-  <p class="tip">Image processing happens locally in your browser. Your images are not uploaded to our server.</p>
- </div>
-</aside>
-</section>
-
-<section>
- <div class="results-head">
-  <h2>Processed images</h2>
-  <span class="pill" id="resultCount">0 results</span>
- </div>
- <div id="results" class="empty">Your edited images will appear here.</div>
+<div class="controls">
+ <div><label>PRESET RATIO</label><select id="ratio"><option value="free">Free crop</option><option value="1">Square 1:1</option><option value="1.333333">Landscape 4:3</option><option value=".75">Portrait 3:4</option><option value="1.777778">Wide 16:9</option><option value=".5625">Story 9:16</option></select></div>
+ <div><label>ROTATE</label><select id="rotate"><option value="0">0°</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270°</option></select></div>
+ <div><label>WIDTH</label><input id="outW" type="number" min="1" value="1200"></div>
+ <div><label>HEIGHT</label><input id="outH" type="number" min="1" value="800"></div>
+ <div><label>MEASUREMENT UNIT</label><select id="unit"><option value="px">Pixel (px)</option><option value="mm">Millimeter (mm)</option><option value="cm">Centimeter (cm)</option><option value="in">Inch (in)</option></select></div>
+ <div><label>PRINT RESOLUTION (DPI)</label><select id="dpi"><option value="72">72 DPI — Screen</option><option value="150">150 DPI</option><option value="300" selected>300 DPI — Print</option><option value="600">600 DPI</option></select></div>
+ <div><label>OUTPUT FORMAT</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+ <div><label>QUALITY <span id="qval">90%</span></label><input id="quality" type="range" min="10" max="100" value="90"></div>
+</div>
+<div class="row"><button class="btn alt" id="flipH">↔ Flip H</button><button class="btn alt" id="flipV">↕ Flip V</button><button class="btn alt" id="reset">Reset crop</button></div>
+<div class="row"><button class="btn" id="apply">✂️ Apply crop & preview</button><button class="btn alt" id="download" disabled>↓ Download</button></div>
+<div class="status" id="status" aria-live="polite">Adjust the crop box, then apply.</div>
+<div id="result" class="result hidden"><h3 style="font-size:15px">Final image preview</h3><img id="resultImg" alt="Final cropped image"><div class="muted" id="resultInfo"></div><a id="downloadLink" class="download" download="imagekit-edited.jpg">↓ Download edited image</a></div>
+</div>
+</div>
+<aside class="panel"><h2>✦ Image details</h2><div class="stat"><small>ORIGINAL DIMENSIONS</small><strong id="originalSize">—</strong></div><div class="stat"><small>CROP OUTPUT SIZE</small><strong id="outputSize">—</strong></div><div class="stat"><small>PRINT SIZE</small><strong id="printSize">—</strong></div><p class="tip">How mm/cm/in work: ImageKit converts your print size into pixels using the selected DPI. For print, 300 DPI is a common choice. The saved image contains pixel dimensions; physical print size also depends on the app or printer honoring its DPI metadata.</p><p class="tip">Manual crop: drag the turquoise frame to move it. Drag any corner to resize it. Preset ratios lock the crop proportions.</p></aside>
 </section>
 </main>
-
-<footer>© 2026 ImageKit Pro · Made with care by SupTo · Free browser-based image tools</footer>
-
 <script>
 const $=id=>document.getElementById(id);
-let selected=[],urls=[],processed=0,totalBefore=0,totalAfter=0;
-let flipH=false,flipV=false;
-
-function clearUrls(){
- urls.forEach(u=>URL.revokeObjectURL(u));
- urls=[];
+let source=null,sourceURL=null,finalURL=null,flipX=false,flipY=false;
+let crop={x:0,y:0,w:1,h:1},drag=null,display={left:0,top:0,w:0,h:0};
+function revoke(url){if(url)URL.revokeObjectURL(url)}
+function dimensions(){if(!source)return;return {w:source.naturalWidth,h:source.naturalHeight}}
+function unitFactor(){const dpi=Number($('dpi').value);const u=$('unit').value;return u==='px'?1:u==='mm'?dpi/25.4:u==='cm'?dpi/2.54:dpi}
+function readOutputPixels(){const f=unitFactor();return {w:Math.max(1,Math.round((Number($('outW').value)||1)*f)),h:Math.max(1,Math.round((Number($('outH').value)||1)*f))}}
+function updateLabels(){
+ if(!source)return;
+ const d=dimensions(),p=readOutputPixels(),dpi=Number($('dpi').value);
+ $('originalSize').textContent=d.w+' × '+d.h+' px';
+ $('outputSize').textContent=p.w+' × '+p.h+' px';
+ $('printSize').textContent=(p.w/dpi).toFixed(2)+' × '+(p.h/dpi).toFixed(2)+' in';
+ $('cropInfo').textContent='Selected area: '+Math.round(crop.w*d.w)+' × '+Math.round(crop.h*d.h)+' px';
 }
-function updateStats(){
- $('total').textContent=selected.length;
- $('done').textContent=processed;
- $('resultCount').textContent=processed+' results';
- if(totalBefore){
-  const change=(1-totalAfter/totalBefore)*100;
-  $('saved').textContent=(change>=0?change.toFixed(1)+'% smaller':Math.abs(change).toFixed(1)+'% larger');
- }else $('saved').textContent='—';
+function setCrop(ratio){
+ const d=dimensions();if(!d)return;
+ let w=1,h=1;
+ if(ratio){if(d.w/d.h>ratio)w=d.h*ratio/d.w;else h=d.w/ratio}
+ crop={x:(1-w)/2,y:(1-h)/2,w,h};drawCrop();updateLabels();
 }
-function resetResults(){
- clearUrls();
- processed=0;totalBefore=0;totalAfter=0;
- $('results').className='empty';
- $('results').textContent='Your edited images will appear here.';
- updateStats();
+function drawCrop(){
+ if(!source)return;
+ const stage=$('stage'),img=$('photo'),box=$('cropBox');
+ const sr=stage.getBoundingClientRect(),ir=img.getBoundingClientRect();
+ display={left:ir.left-sr.left,top:ir.top-sr.top,w:ir.width,h:ir.height};
+ box.style.display='block';
+ box.style.left=(display.left+crop.x*display.w)+'px';
+ box.style.top=(display.top+crop.y*display.h)+'px';
+ box.style.width=(crop.w*display.w)+'px';
+ box.style.height=(crop.h*display.h)+'px';
+ updateLabels();
 }
-function choose(list){
- selected=Array.from(list).filter(f=>f.type.startsWith('image/'));
- resetResults();
- $('fileName').textContent=selected.length?selected.length+' image(s) selected':'No files selected';
- $('process').disabled=!selected.length;
- $('status').textContent=selected.length?'Ready to edit '+selected.length+' image(s).':'No supported images selected.';
- updateStats();
+function clampCrop(){crop.w=Math.max(.04,Math.min(1,crop.w));crop.h=Math.max(.04,Math.min(1,crop.h));crop.x=Math.max(0,Math.min(1-crop.w,crop.x));crop.y=Math.max(0,Math.min(1-crop.h,crop.y))}
+function loadFile(file){
+ if(!file||!file.type.startsWith('image/'))return;
+ revoke(sourceURL);revoke(finalURL);sourceURL=URL.createObjectURL(file);finalURL=null;
+ const img=new Image();
+ img.onload=()=>{
+  source=img;$('photo').src=sourceURL;$('fileName').textContent=file.name;
+  $('editor').classList.remove('hidden');$('result').classList.add('hidden');
+  $('rotate').value='0';flipX=false;flipY=false;
+  $('outW').value=img.naturalWidth;$('outH').value=img.naturalHeight;
+  $('ratio').value='free';setCrop(null);
+  requestAnimationFrame(drawCrop);
+  $('status').textContent='Image loaded. Drag the crop frame or set exact dimensions.';
+ };
+ img.onerror=()=>{$('status').textContent='Could not open this image.'};
+ img.src=sourceURL;
 }
-$('files').addEventListener('change',e=>choose(e.target.files));
-$('quality').addEventListener('input',()=>{$('qval').textContent=$('quality').value+'%'});
-
-['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{
- e.preventDefault();$('drop').classList.add('drag');
-}));
-['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{
- e.preventDefault();$('drop').classList.remove('drag');
-}));
-$('drop').addEventListener('drop',e=>choose(e.dataTransfer.files));
-
-$('flipH').onclick=()=>{
- flipH=!flipH;
- $('flipH').textContent=flipH?'↔ Flip horizontal: ON':'↔ Flip horizontal';
+$('files').onchange=e=>loadFile(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};
+$('drop').ondragleave=()=> $('drop').classList.remove('drag');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');loadFile(e.dataTransfer.files[0])};
+$('ratio').onchange=()=>{const v=$('ratio').value;setCrop(v==='free'?null:Number(v))};
+$('photo').onload=()=>requestAnimationFrame(drawCrop);
+window.addEventListener('resize',()=>requestAnimationFrame(drawCrop));
+$('unit').onchange=()=>{updateLabels()};
+$('dpi').onchange=()=>updateLabels();
+['outW','outH'].forEach(id=>$(id).oninput=updateLabels);
+$('quality').oninput=()=> $('qval').textContent=$('quality').value+'%';
+$('rotate').onchange=()=>{
+ if(!source)return;
+ const a=Number($('rotate').value);
+ const ratio=$('ratio').value;
+ const d=dimensions();
+ const rotated=a%180!==0;
+ const aspect=rotated?d.h/d.w:d.w/d.h;
+ if(ratio==='free')setCrop(null);else setCrop(Number(ratio));
+ $('status').textContent='Rotation will be applied when you export.';
+ drawCrop();
 };
-$('flipV').onclick=()=>{
- flipV=!flipV;
- $('flipV').textContent=flipV?'↕ Flip vertical: ON':'↕ Flip vertical';
-};
-$('resetEdit').onclick=()=>{
- $('aspect').value='free';
- $('rotate').value='0';
- flipH=false;flipV=false;
- $('flipH').textContent='↔ Flip horizontal';
- $('flipV').textContent='↕ Flip vertical';
- $('status').textContent='Editor settings reset.';
-};
-
-$('clear').onclick=()=>{
- selected=[];
- $('files').value='';
- $('fileName').textContent='No files selected';
- $('process').disabled=true;
- resetResults();
- $('status').textContent='Workspace cleared.';
- updateStats();
-};
-
-function loadImage(file){
- return new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(file);
-  const img=new Image();
-  img.onload=()=>resolve({img,url});
-  img.onerror=()=>{
-   URL.revokeObjectURL(url);
-   reject(new Error('Could not read '+file.name));
-  };
-  img.src=url;
- });
+$('flipH').onclick=()=>{flipX=!flipX;$('flipH').textContent=flipX?'↔ Flip H: ON':'↔ Flip H';};
+$('flipV').onclick=()=>{flipY=!flipY;$('flipV').textContent=flipY?'↕ Flip V: ON':'↕ Flip V';};
+$('reset').onclick=()=>{if(!source)return;$('ratio').value='free';$('rotate').value='0';flipX=false;flipY=false;$('flipH').textContent='↔ Flip H';$('flipV').textContent='↕ Flip V';setCrop(null);$('result').classList.add('hidden');};
+function pointerDown(e){
+ if(!source)return;
+ const t=e.target,handle=t.classList.contains('handle')?t:null;
+ const r=$('cropBox').getBoundingClientRect();
+ drag={type:handle?'resize':'move',corner:handle?[...handle.classList].find(c=>['nw','ne','sw','se'].includes(c)):null,startX:e.clientX,startY:e.clientY,initial:{...crop}};
+ e.preventDefault();$('cropBox').setPointerCapture?.(e.pointerId);
 }
-function makeName(name,mime){
- return name.replace(/\.[^.]+$/,'')+
- (mime==='image/png'?'.png':mime==='image/jpeg'?'.jpg':'.webp');
-}
-function makeBlob(canvas,mime,quality){
- return new Promise(resolve=>canvas.toBlob(resolve,mime,quality));
-}
-
-$('process').onclick=async()=>{
- if(!selected.length)return;
- const files=[...selected];
- $('process').disabled=true;
- resetResults();
- $('results').className='results';
-
- const mime=$('format').value;
- const quality=Number($('quality').value)/100;
- const maxW=Math.max(0,Number($('width').value)||0);
- const maxH=Math.max(0,Number($('height').value)||0);
- const angle=Number($('rotate').value)||0;
- const ratio=$('aspect').value;
-
- let errors=0;
-
- for(let i=0;i<files.length;i++){
-  const file=files[i];
-  $('status').textContent='Processing '+(i+1)+' of '+files.length+': '+file.name;
-
-  let sourceUrl=null;
-
-  try{
-   const loaded=await loadImage(file);
-   const img=loaded.img;
-   sourceUrl=loaded.url;
-
-   let sx=0,sy=0,sw=img.naturalWidth,sh=img.naturalHeight;
-
-   if(ratio!=='free'){
-    const parts=ratio.split(':').map(Number);
-    const target=parts[0]/parts[1];
-    const current=sw/sh;
-
-    if(current>target){
-     const nw=Math.round(sh*target);
-     sx=Math.floor((sw-nw)/2);
-     sw=nw;
-    }else{
-     const nh=Math.round(sw/target);
-     sy=Math.floor((sh-nh)/2);
-     sh=nh;
-    }
-   }
-
-   const rotated=angle%180!==0;
-   const baseW=rotated?sh:sw;
-   const baseH=rotated?sw:sh;
-   const scale=Math.min(
-    maxW?maxW/baseW:1,
-    maxH?maxH/baseH:1,
-    1
-   );
-
-   const cw=Math.max(1,Math.round(sw*scale));
-   const ch=Math.max(1,Math.round(sh*scale));
-   const outW=rotated?ch:cw;
-   const outH=rotated?cw:ch;
-
-   const canvas=document.createElement('canvas');
-   canvas.width=outW;
-   canvas.height=outH;
-
-   const ctx=canvas.getContext('2d');
-   if(!ctx)throw new Error('Canvas is not supported');
-
-   // Keep transparent areas white when exporting to JPG.
-   if(mime==='image/jpeg'){
-    ctx.fillStyle='#ffffff';
-    ctx.fillRect(0,0,outW,outH);
-   }
-
-   ctx.translate(outW/2,outH/2);
-   ctx.rotate(angle*Math.PI/180);
-   ctx.scale(flipH?-1:1,flipV?-1:1);
-
-   ctx.drawImage(
-    img,sx,sy,sw,sh,
-    -cw/2,-ch/2,cw,ch
-   );
-
-   URL.revokeObjectURL(sourceUrl);
-   sourceUrl=null;
-
-   let blob=await makeBlob(canvas,mime,quality);
-   if(!blob)throw new Error('This format is not supported by your browser');
-
-   // Some browsers may fall back to PNG.
-   let actualMime=blob.type||mime;
-   if(actualMime!==mime){
-    actualMime=blob.type;
-   }
-
-   const outputUrl=URL.createObjectURL(blob);
-   urls.push(outputUrl);
-
-   const originalUrl=URL.createObjectURL(file);
-   urls.push(originalUrl);
-
-   const before=file.size;
-   const after=blob.size;
-   totalBefore+=before;
-   totalAfter+=after;
-   processed++;
-
-   const card=document.createElement('article');
-   card.className='card';
-
-   const compare=document.createElement('div');
-   compare.className='compare';
-
-   [[originalUrl,'ORIGINAL'],[outputUrl,'EDITED']].forEach(([src,label])=>{
-    const figure=document.createElement('figure');
-    const image=document.createElement('img');
-    const caption=document.createElement('figcaption');
-    image.src=src;
-    image.alt=label+' preview';
-    caption.textContent=label;
-    figure.append(image,caption);
-    compare.append(figure);
-   });
-
-   const title=document.createElement('div');
-   title.className='card-title';
-   title.textContent=makeName(file.name,actualMime);
-
-   const info=document.createElement('div');
-   info.className='card-info';
-   info.textContent=outW+' × '+outH+' px · '+
-    (before/1024).toFixed(1)+' KB → '+
-    (after/1024).toFixed(1)+' KB';
-
-   const saving=document.createElement('div');
-   saving.className='saved';
-   const difference=(1-after/before)*100;
-   saving.textContent=difference>=0?
-    difference.toFixed(1)+'% smaller':
-    Math.abs(difference).toFixed(1)+'% larger';
-
-   const link=document.createElement('a');
-   link.className='download';
-   link.href=outputUrl;
-   link.download=makeName(file.name,actualMime);
-   link.textContent='↓ Download image';
-
-   card.append(compare,title,info,saving,link);
-   $('results').append(card);
-   updateStats();
-
-  }catch(err){
-   errors++;
-   const message=document.createElement('p');
-   message.className='tip';
-   message.textContent='Could not process '+file.name+': '+err.message;
-   $('results').append(message);
-  }finally{
-   if(sourceUrl)URL.revokeObjectURL(sourceUrl);
+function pointerMove(e){
+ if(!drag)return;
+ const dx=(e.clientX-drag.startX)/display.w,dy=(e.clientY-drag.startY)/display.h;
+ const c={...drag.initial},ratio=$('ratio').value==='free'?null:Number($('ratio').value);
+ if(drag.type==='move'){c.x+=dx;c.y+=dy;}
+ else{
+  const k=drag.corner;
+  if(k.includes('e'))c.w+=dx;else{c.x+=dx;c.w-=dx}
+  if(k.includes('s'))c.h+=dy;else{c.y+=dy;c.h-=dy}
+  if(ratio){
+   const signX=k.includes('e')?1:-1,signY=k.includes('s')?1:-1;
+   // Preserve the selected ratio in source-image coordinates.
+   const target=ratio/(display.w/display.h);
+   const anchorX=k.includes('e')?c.x:c.x+c.w;
+   const anchorY=k.includes('s')?c.y:c.y+c.h;
+   if(Math.abs(dx)>Math.abs(dy))c.h=c.w/target;else c.w=c.h*target;
+   if(k.includes('w'))c.x=anchorX-c.w;
+   if(k.includes('n'))c.y=anchorY-c.h;
   }
  }
-
- $('status').textContent='Finished! '+processed+' successful, '+errors+' failed.';
- $('process').disabled=!selected.length;
- updateStats();
+ crop=c;clampCrop();drawCrop();
+}
+function pointerUp(){drag=null}
+$('cropBox').addEventListener('pointerdown',pointerDown);
+window.addEventListener('pointermove',pointerMove);
+window.addEventListener('pointerup',pointerUp);
+$('apply').onclick=async()=>{
+ if(!source)return;
+ const d=dimensions(),p=readOutputPixels(),angle=Number($('rotate').value);
+ const sx=Math.round(crop.x*d.w),sy=Math.round(crop.y*d.h),sw=Math.max(1,Math.round(crop.w*d.w)),sh=Math.max(1,Math.round(crop.h*d.h));
+ const rot=angle%180!==0;
+ const canvas=document.createElement('canvas');canvas.width=p.w;canvas.height=p.h;
+ const ctx=canvas.getContext('2d');
+ const mime=$('format').value;
+ if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,p.w,p.h)}
+ ctx.translate(p.w/2,p.h/2);ctx.rotate(angle*Math.PI/180);ctx.scale(flipX?-1:1,flipY?-1:1);
+ const drawW=rot?p.h:p.w,drawH=rot?p.w:p.h;
+ ctx.drawImage(source,sx,sy,sw,sh,-drawW/2,-drawH/2,drawW,drawH);
+ $('status').textContent='Creating preview…';
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,Number($('quality').value)/100));
+ if(!blob){$('status').textContent='Could not export this image format.';return}
+ revoke(finalURL);finalURL=URL.createObjectURL(blob);
+ $('resultImg').src=finalURL;$('result').classList.remove('hidden');
+ const ext=mime==='image/jpeg'?'jpg':mime.split('/')[1];
+ $('downloadLink').href=finalURL;$('downloadLink').download='imagekit-crop.'+ext;
+ $('resultInfo').textContent=p.w+' × '+p.h+' px · '+(blob.size/1024).toFixed(1)+' KB · '+$('dpi').value+' DPI setting';
+ $('download').disabled=false;$('status').textContent='Preview ready! Check the result below before downloading.';
 };
-
+$('download').onclick=()=>{if(finalURL){const a=document.createElement('a');a.href=finalURL;a.download=$('downloadLink').download;a.click()}};
 $('theme').onclick=()=>{
- const light=document.body.dataset.theme!=='light';
- document.body.dataset.theme=light?'light':'dark';
+ const light=document.body.dataset.theme!=='light';document.body.dataset.theme=light?'light':'dark';
  document.body.style.background=light?'#edf1fa':'radial-gradient(ellipse at 50% -20%,#30265c,transparent 45%),#090d19';
  document.body.style.color=light?'#17223b':'#f5f7ff';
- document.querySelectorAll('.panel').forEach(p=>{
-  p.style.background=light?'#ffffff':'linear-gradient(145deg,#141e33,#101829)';
-  p.style.color=light?'#17223b':'#f5f7ff';
- });
+ document.querySelectorAll('.panel').forEach(p=>{p.style.background=light?'#fff':'linear-gradient(145deg,#141e33,#101829)';p.style.color=light?'#17223b':'#f5f7ff'});
  $('theme').textContent=light?'☾ Theme':'☼ Theme';
 };
-
-updateStats();
 </script>
 </body>
 </html>
