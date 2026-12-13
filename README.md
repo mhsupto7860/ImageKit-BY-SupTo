@@ -21,6 +21,7 @@ Crop, resize, rotate, convert and process multiple images — without creating a
   <img alt="GitHub forks" src="https://img.shields.io/github/forks/mhsupto7860/ImageKit-BY-SupTo?style=for-the-badge&logo=github&color=0d9488">
   <img alt="License" src="https://img.shields.io/badge/license-not%20specified-lightgrey?style=for-the-badge">
   <img alt="Hosted with GitHub Pages" src="https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?style=for-the-badge&logo=githubpages">
+  <img alt="Repository quality checks" src="https://github.com/mhsupto7860/ImageKit-BY-SupTo/actions/workflows/quality-check.yml/badge.svg">
 </p>
 
 <p>
@@ -157,7 +158,7 @@ Planned improvements may include:
 - [ ] Improved rotation-aware crop preview
 - [ ] DPI metadata support in exported files
 - [ ] More complete light theme
-- [ ] Automated repository quality checks
+- [x] Automated repository smoke checks (HTML structure and inline JavaScript syntax)
 - [ ] Additional editing tools, guided by user feedback
 
 Roadmap items are intentions, not promises or completed features.
