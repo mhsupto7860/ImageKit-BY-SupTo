@@ -1,93 +1,197 @@
+<div align="center">
+
+<img src="assets/imagekit-banner.svg" alt="ImageKit Pro — Free Online Image Studio" width="100%">
+
 # ImageKit Pro
 
-**Free, browser-based image editing tools — built by SupTo.**
+### A simple, privacy-focused image studio that works in your browser.
 
-ImageKit Pro is a lightweight image studio hosted with GitHub Pages. It helps you crop, resize, rotate, convert, and batch-process images directly in your browser.
+Crop, resize, rotate, convert and process multiple images — without creating an account.
 
-<p align="center">
-  <a href="https://mhsupto7860.github.io/ImageKit-BY-SupTo/">Open ImageKit Pro</a>
-  ·
-  <a href="https://github.com/mhsupto7860/ImageKit-BY-SupTo/issues">Report a bug</a>
+<p>
+  <a href="https://mhsupto7860.github.io/ImageKit-BY-SupTo/"><strong>🚀 Launch ImageKit Pro</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/mhsupto7860/ImageKit-BY-SupTo/issues/new/choose">Report an issue</a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-## Features
+<p>
+  <img alt="GitHub stars" src="https://img.shields.io/github/stars/mhsupto7860/ImageKit-BY-SupTo?style=for-the-badge&logo=github&color=8b5cf6">
+  <img alt="GitHub forks" src="https://img.shields.io/github/forks/mhsupto7860/ImageKit-BY-SupTo?style=for-the-badge&logo=github&color=0d9488">
+  <img alt="License" src="https://img.shields.io/badge/license-not%20specified-lightgrey?style=for-the-badge">
+  <img alt="Hosted with GitHub Pages" src="https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?style=for-the-badge&logo=githubpages">
+</p>
 
-### Single image editor
-- Select an image from your device.
-- Move and resize the crop frame, or choose a preset aspect ratio.
-- Rotate by 0°, 90°, 180°, or 270°.
-- Flip horizontally or vertically.
-- Set output width and height.
-- Choose pixels, millimeters, centimeters, or inches.
-- Select a DPI value for physical-size-to-pixel conversion.
-- Export as JPG, PNG, or WEBP and adjust quality where supported.
-- Preview and download the edited image.
+<p>
+  <b>Free to use</b> &nbsp;•&nbsp; <b>No account required</b> &nbsp;•&nbsp; <b>Local image processing</b>
+</p>
 
-### Batch image studio
-- Select up to 20 images at a time.
-- Apply a shared crop ratio, resize limits, output format, and quality.
-- Preview and download processed images individually.
-- Download processed results together as a ZIP archive.
-
-## Privacy
-
-Image editing and export are performed locally in your browser. Images are not uploaded to an ImageKit server.
-
-The ZIP download feature loads JSZip from cdnjs when needed, so an internet connection is required for that feature if the library is not already available in the page.
-
-## Getting started
-
-No installation or build step is required.
-
-1. Open the [live website](https://mhsupto7860.github.io/ImageKit-BY-SupTo/).
-2. Choose an image or select multiple images in the batch studio.
-3. Adjust the available settings.
-4. Preview the result and download it.
-
-To run the project locally, download or clone this repository and open `index.html` in a modern browser.
-
-## Technology
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Canvas API for in-browser image processing
-- Browser File API and Blob/Object URL APIs
-- JSZip (loaded from cdnjs on demand for ZIP export)
-
-## Project structure
-
-```text
-ImageKit-BY-SupTo/
-├── index.html
-├── README.md
-├── CONTRIBUTING.md
-└── SECURITY.md
-```
-
-## Current scope and notes
-
-- This is a static, client-side project; it does not require an account or backend.
-- Batch selection is limited to 20 images per batch.
-- Physical units are converted to pixel dimensions using the selected DPI. The current export flow does not embed DPI metadata in the output file.
-- Very large images or output dimensions may exceed browser memory or canvas limits, especially on mobile devices.
-- Browser support and output behavior can vary by device and browser. PNG export does not use the lossy quality setting.
-
-## Contributing
-
-Suggestions, bug reports, and improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
-
-## Security
-
-Please read [SECURITY.md](SECURITY.md) for responsible vulnerability reporting.
-
-## Maintainer
-
-Created and maintained by **SupTo**.
-
-- Repository: [mhsupto7860/ImageKit-BY-SupTo](https://github.com/mhsupto7860/ImageKit-BY-SupTo)
-- Live site: [ImageKit Pro](https://mhsupto7860.github.io/ImageKit-BY-SupTo/)
+</div>
 
 ---
 
-If ImageKit Pro is useful to you, consider giving the repository a ⭐ on GitHub.
+## ✨ Overview
+
+**ImageKit Pro** is a lightweight, browser-based image editing project built by **SupTo**. It brings everyday image preparation tools together in one responsive interface.
+
+The project is designed around three principles:
+
+- **Privacy first:** image editing happens locally in the browser; images are not sent to an ImageKit application server.
+- **Simple by design:** no account, installation, or build process is required.
+- **Accessible workflow:** use the tools from a modern desktop or mobile browser.
+
+> ImageKit Pro is a client-side utility project. It is not a cloud storage service and does not sync images between devices.
+
+## 🧰 Features
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🖼️ Single Image Editor</h3>
+      <ul>
+        <li>Upload an image from your device</li>
+        <li>Interactive crop frame: move and resize</li>
+        <li>Preset aspect ratios and free crop</li>
+        <li>Rotate and flip controls</li>
+        <li>Custom output width and height</li>
+        <li>Pixel, mm, cm and inch units</li>
+        <li>72, 150, 300 and 600 DPI size conversion</li>
+        <li>JPG, PNG and WEBP export</li>
+        <li>Quality control where supported</li>
+        <li>Preview and download the result</li>
+      </ul>
+    </td>
+    <td width="50%">
+      <h3>📦 Batch Image Studio</h3>
+      <ul>
+        <li>Select up to 20 images per batch</li>
+        <li>Apply a shared crop ratio</li>
+        <li>Set maximum output dimensions</li>
+        <li>Choose output format and quality</li>
+        <li>Preview processed images</li>
+        <li>Download files individually</li>
+        <li>Export processed files as a ZIP archive</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+## 🔒 Privacy & data handling
+
+Your selected images are processed in your browser using web platform APIs such as Canvas. The project does not operate an image-upload backend.
+
+- Images are not uploaded to an ImageKit server by the editor.
+- There is no ImageKit account or cloud-sync system.
+- ZIP export loads JSZip from cdnjs on demand; this feature therefore needs an internet connection when the library is not already loaded.
+- As with any browser-based editor, avoid selecting files on a device you do not trust.
+
+## 🚀 Use ImageKit Pro
+
+**No installation required.**
+
+1. Open the [ImageKit Pro website](https://mhsupto7860.github.io/ImageKit-BY-SupTo/).
+2. Choose a photo in the Single Image Editor, or select multiple photos in Batch Image Studio.
+3. Adjust the available crop, size and export settings.
+4. Preview your output.
+5. Download your processed image or ZIP archive.
+
+### Run locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mhsupto7860/ImageKit-BY-SupTo.git
+cd ImageKit-BY-SupTo
+```
+
+Open `index.html` in a modern browser. There is no build step or package installation.
+
+## 🛠️ Built with
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Application structure |
+| CSS3 | Responsive interface and visual design |
+| Vanilla JavaScript | Editor interactions and processing logic |
+| Canvas API | Image cropping, transformation and export |
+| File, Blob and Object URL APIs | Local file handling and downloads |
+| JSZip (CDN) | Optional ZIP archive export |
+
+## 📁 Repository structure
+
+```text
+ImageKit-BY-SupTo/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   ├── feature_request.yml
+│   │   └── config.yml
+│   └── PULL_REQUEST_TEMPLATE.md
+├── assets/
+│   └── imagekit-banner.svg
+├── index.html
+├── README.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── .gitignore
+```
+
+## ⚠️ Current limitations
+
+We prefer to document limitations clearly rather than promise behavior the project does not yet provide.
+
+- Batch processing currently supports up to 20 selected images at a time.
+- Batch editing uses shared settings; it does not provide an independent manual crop editor for every image.
+- DPI is used to convert physical dimensions into pixel dimensions. The current export flow does **not** embed DPI metadata in the exported file.
+- Very large source images or output dimensions may exceed browser memory or canvas limits, particularly on mobile devices.
+- PNG is lossless; the browser does not apply the lossy quality setting to PNG output.
+- ZIP creation depends on loading JSZip from cdnjs when needed.
+- Rotation is applied during export; the crop preview does not provide a fully rotated live canvas.
+
+## 🗺️ Project roadmap
+
+Planned improvements may include:
+
+- [ ] Stronger image-size and memory safeguards
+- [ ] Improved rotation-aware crop preview
+- [ ] DPI metadata support in exported files
+- [ ] More complete light theme
+- [ ] Automated repository quality checks
+- [ ] Additional editing tools, guided by user feedback
+
+Roadmap items are intentions, not promises or completed features.
+
+## 🤝 Contributing
+
+Community feedback and practical contributions are welcome.
+
+- Read the [Contributing Guide](CONTRIBUTING.md).
+- Use the [Bug Report](https://github.com/mhsupto7860/ImageKit-BY-SupTo/issues/new?template=bug_report.yml) form for reproducible problems.
+- Use the [Feature Request](https://github.com/mhsupto7860/ImageKit-BY-SupTo/issues/new?template=feature_request.yml) form for ideas.
+- Please keep reports respectful and never attach private or sensitive images.
+
+## 🛡️ Security
+
+Please read [SECURITY.md](SECURITY.md) before reporting a potential vulnerability. Do not publish sensitive vulnerability details in public issues.
+
+## 📄 License
+
+No license has been specified for this repository yet. Until a license is added by the maintainer, do not assume that the code is available for reuse, redistribution, or modification under an open-source license.
+
+## 👨‍💻 Maintainer
+
+Created and maintained by **[SupTo](https://github.com/mhsupto7860)**.
+
+- **Live application:** https://mhsupto7860.github.io/ImageKit-BY-SupTo/
+- **Source repository:** https://github.com/mhsupto7860/ImageKit-BY-SupTo
+
+---
+
+<div align="center">
+
+**If ImageKit Pro is useful, consider giving the repository a ⭐**
+
+Made with care by SupTo.
+
+</div>
