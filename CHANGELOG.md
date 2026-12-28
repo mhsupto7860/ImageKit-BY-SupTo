@@ -11,6 +11,7 @@ Notable user-facing changes are recorded here. There are no numbered releases ye
 - Added a notice when unsupported files or files beyond the 20-image batch limit are skipped.
 - Completed the light and dark theme styling and saved the theme preference locally.
 - Added keyboard movement for the crop frame, improved form-label associations, and live status announcements.
+- Added search and social-sharing metadata and visible keyboard-focus styling to the web app.
 - Expanded repository checks and project documentation.
 
 ### Known limitations
