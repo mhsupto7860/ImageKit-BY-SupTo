@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Usage questions and support
+    url: https://github.com/mhsupto7860/ImageKit-BY-SupTo/issues/new?template=question.yml
+    about: Ask a usage question or report an accessibility barrier.
   - name: Security vulnerability reporting
     url: https://github.com/mhsupto7860/ImageKit-BY-SupTo/security
-    about: Please use GitHub's private vulnerability reporting when available. Do not post sensitive security details publicly.
+    about: Use private vulnerability reporting when available. Do not post sensitive security details publicly.
+  - name: Project documentation
+    url: https://github.com/mhsupto7860/ImageKit-BY-SupTo/tree/main/docs
+    about: Read the architecture, privacy, and quality-assurance guides before opening a request.
