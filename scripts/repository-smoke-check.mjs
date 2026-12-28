@@ -115,7 +115,7 @@ const markdownFiles = [
 ];
 for (const markdownPath of markdownFiles) {
   const source = readFileSync(markdownPath, "utf8");
-  for (const match of source.matchAll(/\\[[^\\]]+\\]\\(([^)]+)\\)/g)) {
+  for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
     const target = match[1].trim().split("#")[0];
     if (!target || /^(https?:|mailto:|tel:)/i.test(target)) continue;
     const destination = resolve(dirname(markdownPath), target);
@@ -123,5 +123,4 @@ for (const markdownPath of markdownFiles) {
   }
 }
 
-
-console.log("Repository smoke checks passed. Checked " + inlineScripts + " inline JavaScript block(s) and required project files.");
+console.log("Repository smoke checks passed. Checked " + inlineScripts + " inline JavaScript block(s), project files, and local documentation links.");
