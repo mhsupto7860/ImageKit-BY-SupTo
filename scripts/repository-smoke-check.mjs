@@ -20,7 +20,7 @@ assert.ok(labels.length > 0, "Form labels must exist");
 for (const label of labels) {
   const target = label[1].match(/\bfor=["']([^"']+)["']/i);
   assert.ok(target, "Every form label must be associated with a control");
-  assert.ok(idSet.has(target[1]), \`Label target #\${target[1]} must exist\`);
+  assert.ok(idSet.has(target[1]), "Label target #" + target[1] + " must exist");
 }
 assert.ok(html.includes("MAX_CANVAS_PIXELS=24000000"), "Per-image canvas output guard must remain enabled");
 assert.ok(html.includes("Only the first 20 supported images are processed"), "Batch selection must explain skipped files");
