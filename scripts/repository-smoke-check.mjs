@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { Script } from "node:vm";
 import assert from "node:assert/strict";
 
@@ -99,5 +100,28 @@ assert.ok(readme.includes("https://mhsupto7860.github.io/ImageKit-BY-SupTo/"), "
 assert.ok(readme.includes("docs/ARCHITECTURE.md"), "README must link to the architecture guide");
 assert.ok(readme.includes("docs/PRIVACY.md"), "README must link to the privacy guide");
 assert.ok(readme.includes("ACCESSIBILITY.md"), "README must link to the accessibility guide");
+
+const markdownFiles = [
+  "README.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "SUPPORT.md",
+  "ACCESSIBILITY.md",
+  "CHANGELOG.md",
+  "CODE_OF_CONDUCT.md",
+  "docs/ARCHITECTURE.md",
+  "docs/PRIVACY.md",
+  "docs/QUALITY_ASSURANCE.md",
+];
+for (const markdownPath of markdownFiles) {
+  const source = readFileSync(markdownPath, "utf8");
+  for (const match of source.matchAll(/\\[[^\\]]+\\]\\(([^)]+)\\)/g)) {
+    const target = match[1].trim().split("#")[0];
+    if (!target || /^(https?:|mailto:|tel:)/i.test(target)) continue;
+    const destination = resolve(dirname(markdownPath), target);
+    assert.ok(existsSync(destination), "Broken local Markdown link in " + markdownPath + ": " + target);
+  }
+}
+
 
 console.log("Repository smoke checks passed. Checked " + inlineScripts + " inline JavaScript block(s) and required project files.");
