@@ -15,7 +15,7 @@ The dependency-free checks currently verify:
 - Keyboard focus support for the crop frame.
 - Live status announcements.
 - JavaScript syntax for inline scripts.
-- Key README links and the banner reference.
+- Key README links, the banner reference, and relative Markdown links across the documentation.
 
 These are static checks. They do not run the application in a browser or prove that image decoding, cropping, encoding, downloads, or ZIP generation work on every device.
 
