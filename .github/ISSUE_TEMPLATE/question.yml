@@ -1,0 +1,36 @@
+name: Question / support
+description: Ask how to use ImageKit Pro or report an accessibility barrier.
+title: "[Question]: "
+labels: ["question", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please check the README and Support guide first. Do not upload private or sensitive images."
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like help with?
+      description: Describe what you are trying to do and where you are stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected result
+      description: Include the steps you took and what you expected to happen.
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Chrome 130
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+      placeholder: e.g. Android 15 / Windows 11
+    validations:
+      required: false
