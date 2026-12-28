@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 
 const html = readFileSync("index.html", "utf8");
 const readme = readFileSync("README.md", "utf8");
+const workflow = readFileSync(".github/workflows/quality-check.yml", "utf8");
+const dependabot = readFileSync(".github/dependabot.yml", "utf8");
 
 assert.match(html, /<!doctype\s+html/i, "index.html must declare HTML5");
 assert.match(html, /<title\b[^>]*>.*?<\/title>/is, "A page title must exist");
@@ -11,9 +13,10 @@ assert.match(html, /<body\b/i, "The document body must exist");
 assert.match(html, /<\/html>\s*$/i, "The HTML document must close correctly");
 assert.match(html, /<script\b/i, "The application must include JavaScript");
 
-
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+assert.ok(ids.length > 0, "HTML element IDs must exist");
 assert.equal(new Set(ids).size, ids.length, "HTML element IDs must be unique");
+
 const idSet = new Set(ids);
 const labels = [...html.matchAll(/<label\b([^>]*)>/gi)];
 assert.ok(labels.length > 0, "Form labels must exist");
@@ -22,24 +25,57 @@ for (const label of labels) {
   assert.ok(target, "Every form label must be associated with a control");
   assert.ok(idSet.has(target[1]), "Label target #" + target[1] + " must exist");
 }
-assert.ok(html.includes("MAX_CANVAS_PIXELS=24000000"), "Per-image canvas output guard must remain enabled");
-assert.ok(html.includes("Only the first 20 supported images are processed"), "Batch selection must explain skipped files");
-assert.ok(html.includes("new Set(batchOutputs.map(x=>x.name.toLowerCase()))"), "Batch exports must create unique filenames");
-assert.ok(html.includes('body[data-theme="light"]'), "Complete light theme styles must exist");
-assert.ok(html.includes("localStorage.setItem('imagekit-theme'"), "Theme preference must be saved when possible");
-assert.ok(html.includes('id="cropBox" tabindex="0" role="region"'), "Crop frame must be keyboard reachable");
-assert.ok(html.includes('id="batchStatus" aria-live="polite"'), "Batch status must be announced to assistive technology");
+
+const requiredApplicationFeatures = [
+  "MAX_CANVAS_PIXELS=24000000",
+  "Only the first 20 supported images are processed",
+  "new Set(batchOutputs.map(x=>x.name.toLowerCase()))",
+  'body[data-theme="light"]',
+  "localStorage.setItem('imagekit-theme'",
+  'id="cropBox" tabindex="0" role="region"',
+  'id="batchStatus" aria-live="polite"',
+];
+for (const feature of requiredApplicationFeatures) {
+  assert.ok(html.includes(feature), "Required application safeguard is missing: " + feature);
+}
+
+const requiredRepositoryFiles = [
+  "ACCESSIBILITY.md",
+  "CHANGELOG.md",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "SUPPORT.md",
+  ".editorconfig",
+  ".gitattributes",
+  ".github/ISSUE_TEMPLATE/question.yml",
+  "docs/ARCHITECTURE.md",
+  "docs/PRIVACY.md",
+  "docs/QUALITY_ASSURANCE.md",
+];
+for (const path of requiredRepositoryFiles) {
+  readFileSync(path, "utf8");
+}
+
+assert.ok(workflow.includes("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"), "Checkout action must use the reviewed immutable release SHA");
+assert.ok(workflow.includes("actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0"), "Setup Node action must use the reviewed immutable release SHA");
+assert.match(workflow, /permissions:\s+contents:\s+read/, "Workflow permissions must be read-only");
+assert.ok(dependabot.includes("package-ecosystem: github-actions"), "Dependabot must monitor GitHub Actions");
 
 let inlineScripts = 0;
 for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
   if (/\bsrc\s*=/i.test(match[1])) continue;
   const source = match[2].trim();
   if (!source) continue;
-  new Script(source, { filename: `index.html:inline-script-${++inlineScripts}` });
+  inlineScripts += 1;
+  new Script(source, { filename: "index.html:inline-script-" + inlineScripts });
 }
 assert.ok(inlineScripts > 0, "At least one non-empty inline script must be syntax-checked");
 
-assert.match(readme, /assets\/imagekit-banner\.svg/, "README banner reference must exist");
-assert.match(readme, /https:\/\/mhsupto7860\.github\.io\/ImageKit-BY-SupTo\//, "Live demo link must exist");
+assert.ok(readme.includes("assets/imagekit-banner.svg"), "README banner reference must exist");
+assert.ok(readme.includes("https://mhsupto7860.github.io/ImageKit-BY-SupTo/"), "Live demo link must exist");
+assert.ok(readme.includes("docs/ARCHITECTURE.md"), "README must link to the architecture guide");
+assert.ok(readme.includes("docs/PRIVACY.md"), "README must link to the privacy guide");
+assert.ok(readme.includes("ACCESSIBILITY.md"), "README must link to the accessibility guide");
 
-console.log(`Repository smoke checks passed. Checked ${inlineScripts} inline JavaScript block(s).`);
+console.log("Repository smoke checks passed. Checked " + inlineScripts + " inline JavaScript block(s) and required project files.");
