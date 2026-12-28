@@ -6,12 +6,22 @@ const html = readFileSync("index.html", "utf8");
 const readme = readFileSync("README.md", "utf8");
 const workflow = readFileSync(".github/workflows/quality-check.yml", "utf8");
 const dependabot = readFileSync(".github/dependabot.yml", "utf8");
+const bugForm = readFileSync(".github/ISSUE_TEMPLATE/bug_report.yml", "utf8");
+const featureForm = readFileSync(".github/ISSUE_TEMPLATE/feature_request.yml", "utf8");
+const questionForm = readFileSync(".github/ISSUE_TEMPLATE/question.yml", "utf8");
+const issueConfig = readFileSync(".github/ISSUE_TEMPLATE/config.yml", "utf8");
+const codeOfConduct = readFileSync("CODE_OF_CONDUCT.md", "utf8");
+const securityPolicy = readFileSync("SECURITY.md", "utf8");
 
 assert.match(html, /<!doctype\s+html/i, "index.html must declare HTML5");
 assert.match(html, /<title\b[^>]*>.*?<\/title>/is, "A page title must exist");
 assert.match(html, /<body\b/i, "The document body must exist");
 assert.match(html, /<\/html>\s*$/i, "The HTML document must close correctly");
 assert.match(html, /<script\b/i, "The application must include JavaScript");
+assert.ok(html.includes('name="description"'), "A search description must exist");
+assert.ok(html.includes('property="og:title"'), "Open Graph title metadata must exist");
+assert.ok(html.includes('property="og:description"'), "Open Graph description metadata must exist");
+assert.ok(html.includes(":focus-visible"), "Keyboard focus visibility styles must exist");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.ok(ids.length > 0, "HTML element IDs must exist");
@@ -61,6 +71,18 @@ assert.ok(workflow.includes("actions/checkout@3d3c42e5aac5ba805825da76410c181273
 assert.ok(workflow.includes("actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0"), "Setup Node action must use the reviewed immutable release SHA");
 assert.match(workflow, /permissions:\s+contents:\s+read/, "Workflow permissions must be read-only");
 assert.ok(dependabot.includes("package-ecosystem: github-actions"), "Dependabot must monitor GitHub Actions");
+
+assert.ok(bugForm.includes('labels: ["bug"]'), "Bug report form must use an existing repository label");
+assert.ok(featureForm.includes('labels: ["enhancement"]'), "Feature request form must use an existing repository label");
+assert.ok(questionForm.includes('labels: ["question"]'), "Question form must use an existing repository label");
+for (const form of [bugForm, featureForm, questionForm]) {
+  assert.match(form, /^name:\s*.+$/m, "Every issue form must define a name");
+  assert.match(form, /^description:\s*.+$/m, "Every issue form must define a description");
+  assert.doesNotMatch(form, /needs-triage/, "Issue forms must not refer to unavailable labels");
+}
+assert.ok(issueConfig.includes("question.yml"), "Issue configuration must link the support form");
+assert.ok(codeOfConduct.includes("Contributor Covenant, version 3.0"), "A community code of conduct must be present");
+assert.ok(securityPolicy.includes("private vulnerability reporting"), "Security policy must document private reporting");
 
 let inlineScripts = 0;
 for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
