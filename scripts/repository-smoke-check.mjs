@@ -11,6 +11,25 @@ assert.match(html, /<body\b/i, "The document body must exist");
 assert.match(html, /<\/html>\s*$/i, "The HTML document must close correctly");
 assert.match(html, /<script\b/i, "The application must include JavaScript");
 
+
+const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+assert.equal(new Set(ids).size, ids.length, "HTML element IDs must be unique");
+const idSet = new Set(ids);
+const labels = [...html.matchAll(/<label\\b([^>]*)>/gi)];
+assert.ok(labels.length > 0, "Form labels must exist");
+for (const label of labels) {
+  const target = label[1].match(/\\bfor=["']([^"']+)["']/i);
+  assert.ok(target, "Every form label must be associated with a control");
+  assert.ok(idSet.has(target[1]), `Label target #${target[1]} must exist`);
+}
+assert.match(html, /MAX_CANVAS_PIXELS\\s*=\\s*24000000/, "Per-image canvas output guard must remain enabled");
+assert.match(html, /Only the first 20 supported images are processed/, "Batch selection must explain skipped files");
+assert.match(html, /new Set\\(batchOutputs\\.map\\(x=>x\\.name\\.toLowerCase\\(\\)\\)\\)/, "Batch exports must create unique filenames");
+assert.match(html, /body\\[data-theme="light"\\]/, "Complete light theme styles must exist");
+assert.match(html, /localStorage\\.setItem\\('imagekit-theme'/, "Theme preference must be saved when possible");
+assert.match(html, /id="cropBox" tabindex="0" role="region"/, "Crop frame must be keyboard reachable");
+assert.match(html, /id="batchStatus" aria-live="polite"/, "Batch status must be announced to assistive technology");
+
 let inlineScripts = 0;
 for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
   if (/\bsrc\s*=/i.test(match[1])) continue;
