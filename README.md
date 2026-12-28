@@ -142,10 +142,10 @@ ImageKit-BY-SupTo/
 
 We prefer to document limitations clearly rather than promise behavior the project does not yet provide.
 
-- Batch processing currently supports up to 20 selected images at a time.
+- Batch processing currently supports up to 20 selected images at a time; the interface reports when unsupported or excess files are skipped. Duplicate output names are automatically made unique for ZIP exports.
 - Batch editing uses shared settings; it does not provide an independent manual crop editor for every image.
 - DPI is used to convert physical dimensions into pixel dimensions. The current export flow does **not** embed DPI metadata in the exported file.
-- Very large source images or output dimensions may exceed browser memory or canvas limits, particularly on mobile devices.
+- Export canvases are capped at 24 megapixels per image to reduce memory pressure. Very large source images may still require substantial memory to decode, especially on mobile devices.
 - PNG is lossless; the browser does not apply the lossy quality setting to PNG output.
 - ZIP creation depends on loading JSZip from cdnjs when needed.
 - Rotation is applied during export; the crop preview does not provide a fully rotated live canvas.
@@ -154,11 +154,12 @@ We prefer to document limitations clearly rather than promise behavior the proje
 
 Planned improvements may include:
 
-- [ ] Stronger image-size and memory safeguards
+- [x] Output canvas safety limit and clearer export errors (24 MP per image)
 - [ ] Improved rotation-aware crop preview
 - [ ] DPI metadata support in exported files
-- [ ] More complete light theme
-- [x] Automated repository smoke checks (HTML structure and inline JavaScript syntax)
+- [x] Complete light and dark theme styling with saved preference
+- [x] Automated repository smoke checks (HTML structure, JavaScript syntax, IDs, labels, and key safety features)
+- [x] Keyboard-accessible crop frame movement and associated form labels
 - [ ] Additional editing tools, guided by user feedback
 
 Roadmap items are intentions, not promises or completed features.
