@@ -1,7 +1,7 @@
 name: Question / support
 description: Ask how to use ImageKit Pro or report an accessibility barrier.
 title: "[Question]: "
-labels: ["question", "needs-triage"]
+labels: ["question"]
 body:
   - type: markdown
     attributes:
