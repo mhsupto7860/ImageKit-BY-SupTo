@@ -1,27 +1,26 @@
 # Security Policy
 
-## Supported project
+## Supported version
 
-Security reports for the current public version of ImageKit Pro are welcome.
+Security fixes are applied to the latest code on the default `main` branch. There are no numbered releases or separate supported release branches at this time.
 
 ## Reporting a vulnerability
 
-Please do not publish sensitive vulnerability details in a public issue.
+Please do **not** publish vulnerability details, exploit instructions, private images, or sensitive personal information in a public issue.
 
-Use GitHub's **Report a vulnerability** option in the repository's **Security** tab if private vulnerability reporting is enabled. Otherwise, contact the repository maintainer privately through their GitHub profile:
+1. Check the repository's [Security tab](https://github.com/mhsupto7860/ImageKit-BY-SupTo/security) for GitHub's **Report a vulnerability** option. Use private vulnerability reporting when it is enabled.
+2. If private reporting is unavailable, contact the maintainer through the contact options on the [maintainer's GitHub profile](https://github.com/mhsupto7860). Share only the information needed to explain the issue.
 
-https://github.com/mhsupto7860
+When safe to do so, include the affected file or feature, impact, reproduction steps, browser and device details, and a suggested mitigation.
 
-When reporting, include:
-- A clear description of the issue and its potential impact.
-- Steps to reproduce the issue, if safe to share.
-- Browser and device details, where relevant.
+The project is maintained on a best-effort basis. The maintainer will acknowledge and investigate reports as reasonably possible; no fixed response or remediation SLA is offered. Please allow time for investigation and coordinated disclosure before making technical details public.
 
-Please allow reasonable time for the maintainer to investigate before publicly disclosing a vulnerability.
+## Security scope and notes
 
-## Security notes
+- The editor is designed to process selected images locally in the browser.
+- The project does not operate an image upload backend, account system, or cloud storage service.
+- ZIP export loads JSZip from cdnjs on demand.
+- The theme preference is stored locally in the browser.
+- Browser extensions, the browser itself, the hosting platform, and third-party CDN infrastructure are outside the application's direct control.
 
-- Image processing is designed to run locally in the user's browser.
-- The project has no application account system or project-operated image upload backend.
-- ZIP export currently loads JSZip from cdnjs on demand.
-- Do not submit private images or sensitive personal information in public bug reports.
+Please do not use public issues for security reports.
